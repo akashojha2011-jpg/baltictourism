@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 
 export default defineConfig({
-  site: 'https://baltictourism.example',
+  site: 'https://baltictourism.org',
   output: 'static',
   trailingSlash: 'ignore',
   integrations: [mdx()],

@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'BalticTourism',
   tagline: 'Independent practical guides for Estonia, Latvia & Lithuania',
-  url: (import.meta.env.SITE_URL as string | undefined) || 'https://baltictourism.example',
+  url: (import.meta.env.SITE_URL as string | undefined) || 'https://baltictourism.org',
   locale: 'en_US',
   contactEmail: 'hello@baltictourism.example',
   disclaimerShort:
