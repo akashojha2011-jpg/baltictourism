@@ -35,6 +35,7 @@ const structuredItems = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    {canonicalPath === '/' && <meta name="google-site-verification" content="BtEhgTMf4LDUUPrBGUf4vWGbTmv4hJubCgOZJ0Hzeec" />}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <meta property="og:site_name" content={SITE.name} />
