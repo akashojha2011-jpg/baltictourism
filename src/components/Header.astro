@@ -78,8 +78,11 @@ const topLinks = [
         aria-label="Toggle navigation menu"
         data-mobile-toggle
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M3 6h18M3 12h18M3 18h18"></path>
+        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18"></path>
         </svg>
       </button>
     </div>
@@ -161,14 +164,36 @@ const topLinks = [
   <!-- Mobile Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" hidden data-mobile-panel>
     <nav aria-label="Mobile navigation" class="mobile-nav">
-      <a href="/#countries">Countries (Estonia, Latvia, Lithuania)</a>
-      <a href="/#itineraries">Itineraries</a>
-      <a href="/#cities">Featured Cities</a>
-      <a href="/#planner">Trip Planner</a>
-      <a href="/search/">Search Guides</a>
-      {topLinks.map((link) => (
-        <a href={link.href}>{link.label}</a>
-      ))}
+      <a href="/search/" class="mobile-search-cta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>Search all guides</span>
+      </a>
+
+      <div class="mobile-group">
+        <div class="mobile-group-label">Destinations</div>
+        <a href="/estonia/"><span>Estonia</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a href="/latvia/"><span>Latvia</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a href="/lithuania/"><span>Lithuania</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a href="/baltics/"><span>All Baltics Overview</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+      </div>
+
+      <div class="mobile-group">
+        <div class="mobile-group-label">Plan Your Trip</div>
+        {topLinks.filter((l) => l.label !== 'About').map((link) => (
+          <a href={link.href}><span>{link.label}</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+        ))}
+        <a href="/#planner"><span>Quick Trip Planner</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+      </div>
+
+      <div class="mobile-group mobile-group-secondary">
+        <div class="mobile-group-label">About</div>
+        <a href="/about/"><span>About BalticTourism</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+        <a href="/contact/"><span>Contact &amp; Corrections</span><span class="mobile-chev" aria-hidden="true">&rsaquo;</span></a>
+      </div>
+
       <p class="mobile-disclaimer">{SITE.disclaimerShort}</p>
     </nav>
   </div>
@@ -195,7 +220,7 @@ const topLinks = [
   .brand-cell {
     display: flex;
     align-items: center;
-    padding: 0 0.85rem;
+    padding: 0 0.9rem;
     text-decoration: none;
     border-right: none;
     line-height: 1;
@@ -204,16 +229,16 @@ const topLinks = [
 
   .brand-logo {
     display: block;
-    height: 24px;
+    height: 30px;
     width: auto;
   }
 
   @media (min-width: 390px) {
     .brand-cell {
-      padding: 0 1rem;
+      padding: 0 1.1rem;
     }
     .brand-logo {
-      height: 28px;
+      height: 34px;
     }
   }
 
@@ -265,7 +290,8 @@ const topLinks = [
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    padding: 0 0.9rem;
+    width: 48px;
+    padding: 0;
     border: none;
     border-left: none;
     background: transparent;
@@ -277,6 +303,18 @@ const topLinks = [
     font-weight: 600;
     letter-spacing: 0;
     text-transform: none;
+  }
+
+  .mobile-menu-btn .icon-close {
+    display: none;
+  }
+
+  .mobile-menu-btn[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .mobile-menu-btn[aria-expanded='true'] .icon-close {
+    display: block;
   }
 
   .utility-btn:focus-visible {
@@ -305,6 +343,7 @@ const topLinks = [
       display: inline;
     }
     .utility-btn {
+      width: auto;
       padding: 0 1.35rem;
       border-left: 1px solid var(--border);
     }
@@ -313,7 +352,7 @@ const topLinks = [
       border-right: 1px solid var(--border);
     }
     .brand-logo {
-      height: 34px;
+      height: 36px;
     }
   }
 
@@ -493,9 +532,10 @@ const topLinks = [
   /* Mobile drawer */
   .mobile-drawer {
     background: var(--white);
-    border-top: 2px solid var(--navy);
+    border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    padding: 0.75rem 1rem 1.5rem;
+    box-shadow: 0 18px 36px rgba(0, 42, 58, 0.14);
+    padding: 1rem 1.1rem 1.75rem;
     max-height: calc(100dvh - var(--header-h));
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -504,19 +544,80 @@ const topLinks = [
   .mobile-nav {
     display: flex;
     flex-direction: column;
+    gap: 1.25rem;
   }
 
-  .mobile-nav a {
-    padding: 0.75rem 0;
+  .mobile-search-cta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.78rem 1rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--ink-muted);
+    font-size: 0.94rem;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .mobile-search-cta:hover,
+  .mobile-search-cta:active {
+    border-color: var(--navy);
+    color: var(--navy);
+  }
+
+  .mobile-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-group-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-group a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0.15rem;
     border-bottom: 1px solid var(--border);
     text-decoration: none;
+    font-family: var(--font-sans);
+    font-size: 1rem;
     font-weight: 600;
-    color: var(--navy-dark);
+    color: var(--ink);
+  }
+
+  .mobile-group a:hover,
+  .mobile-group a:active {
+    color: var(--navy);
+  }
+
+  .mobile-group-secondary a {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .mobile-chev {
+    font-size: 1.25rem;
+    line-height: 1;
+    color: var(--navy);
+    opacity: 0.7;
   }
 
   .mobile-disclaimer {
-    margin: 1rem 0 0;
-    font-size: 0.8rem;
+    margin: 0.15rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
     color: var(--ink-muted);
   }
 </style>
@@ -536,6 +637,13 @@ const topLinks = [
       }
     };
 
+    const closeMobile = () => {
+      if (mobilePanel && mobileToggle) {
+        mobilePanel.hidden = true;
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    };
+
     megaToggle?.addEventListener('click', () => {
       if (!megaPanel) return;
       const open = megaPanel.hidden;
@@ -548,6 +656,10 @@ const topLinks = [
       const open = mobilePanel.hidden;
       mobilePanel.hidden = !open;
       mobileToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    mobilePanel?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobile);
     });
 
     const tabs = header.querySelectorAll<HTMLButtonElement>('[data-mega-tab]');
@@ -567,11 +679,17 @@ const topLinks = [
     });
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMega();
+      if (e.key === 'Escape') {
+        closeMega();
+        closeMobile();
+      }
     });
 
     document.addEventListener('click', (e) => {
-      if (!header.contains(e.target as Node)) closeMega();
+      if (!header.contains(e.target as Node)) {
+        closeMega();
+        closeMobile();
+      }
     });
   }
 </script>
