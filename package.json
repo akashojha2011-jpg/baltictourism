@@ -1,0 +1,31 @@
+{
+  "name": "baltictourism",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "import": "tsx scripts/import-plan.ts",
+    "photos": "tsx scripts/fetch-photos.ts",
+    "check:links": "node scripts/check-links.mjs",
+    "check": "astro check && astro build && node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^3.1.9",
+    "astro": "^4.16.18",
+    "gray-matter": "^4.0.3",
+    "leaflet": "^1.9.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/leaflet": "^1.9.16",
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

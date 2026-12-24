@@ -1,0 +1,57 @@
+---
+import type { TrailRow } from '@/data/blocks/types';
+import { formatDistanceKmMi } from '@/data/blocks/dummy';
+
+interface Props {
+  title?: string;
+  caption?: string;
+  rows: TrailRow[];
+}
+
+const { title = 'Trails & Walks', caption, rows } = Astro.props;
+---
+
+<section class="data-card" aria-label={title}>
+  <div class="data-card-header">
+    <div>
+      <h3 class="data-card-title">{title}</h3>
+      {caption && <p class="data-card-caption">{caption}</p>}
+    </div>
+    <span class="eyebrow-tag">Distance in km (mi)</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Trail</th>
+          <th scope="col">Length</th>
+          <th scope="col">Time</th>
+          <th scope="col">Difficulty</th>
+          <th scope="col">Surface</th>
+          <th scope="col">Without a Car</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td>
+              <strong>{row.name}</strong>
+              {row.notes && <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.2rem;">{row.notes}</div>}
+            </td>
+            <td style="white-space: nowrap; font-family: var(--font-mono); font-weight: 600;">
+              {formatDistanceKmMi(row.distanceKm)}
+            </td>
+            <td style="white-space: nowrap;">{row.duration}</td>
+            <td>
+              <span class="badge" style={row.difficulty === 'Easy' ? 'background:#e1f2e9;color:#154c2e;' : row.difficulty === 'Moderate' ? 'background:#fef6df;color:#704704;' : 'background:#f8e2e2;color:#782020;'}>
+                {row.difficulty}
+              </span>
+            </td>
+            <td>{row.surface}</td>
+            <td>{row.transitAccess}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

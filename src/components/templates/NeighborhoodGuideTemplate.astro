@@ -1,0 +1,26 @@
+---
+import GuideShell from './GuideShell.astro';
+import QuickFacts from '@/components/blocks/QuickFacts.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.quickFacts && <QuickFacts title="Neighborhood Facts" items={data.quickFacts} dateChecked={data.quickFactsChecked} />}
+    {data.map && <RouteMap config={{ ...data.map, mode: 'pins' }} title="Neighborhood Map" />}
+  </Fragment>
+
+  <slot />
+</GuideShell>

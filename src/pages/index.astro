@@ -1,0 +1,1385 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PhotoSlot from '@/components/blocks/PhotoSlot.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import InfoAccordion from '@/components/blocks/InfoAccordion.astro';
+import { SITE, COUNTRY_META } from '@/data/site';
+import { HOME_PROMO_PHOTO } from '@/data/homePhoto';
+import type { MapConfig } from '@/data/blocks/types';
+import { getCollection } from 'astro:content';
+import { getVisibleGuides, resolveGuideLinks } from '@/lib/links';
+
+const allGuides = await getCollection('guides');
+const visible = getVisibleGuides(allGuides).sort((a, b) => a.data.id.localeCompare(b.data.id));
+const guideById = new Map(visible.map((g) => [g.data.id, g.data]));
+
+const urlOf = (id: string, fallback = '/search/') => guideById.get(id)?.url || fallback;
+const photoOf = (id: string) => guideById.get(id)?.heroPhoto;
+
+const serviceCards = [
+  {
+    id: 'B05',
+    title: 'Entry rules, EES & ETIAS',
+    desc: 'Check Schengen 90/180 days, live biometric border checks, and ETIAS status before you fly.',
+    icon: 'passport',
+  },
+  {
+    id: 'B06',
+    title: 'Best time to visit',
+    desc: 'Compare northern daylight swings, shoulder months, beach weather, and museum closures.',
+    icon: 'sun',
+  },
+  {
+    id: 'P3',
+    title: 'Trains, buses & cars',
+    desc: 'Compare direct Elron/Vivi rail, intercity coaches, and when renting a car pays off.',
+    icon: 'train',
+  },
+  {
+    id: 'P10',
+    title: 'Costs & daily budgets',
+    desc: 'Plan around dated 2026 euro fares, weekday lunch specials, and hotel price bands.',
+    icon: 'wallet',
+  },
+].map((s) => ({ ...s, url: urlOf(s.id) }));
+
+const topFour = [
+  {
+    id: 'B01',
+    eyebrow: '7-Day Route',
+    title: '1. Three capitals in one week',
+    desc: 'An open-jaw Tallinn, Riga, and Vilnius itinerary with verified rail fares and realistic pacing.',
+  },
+  {
+    id: 'B02',
+    eyebrow: '10-Day Route',
+    title: '2. Slow down with day trips',
+    desc: 'Add Tartu, Sigulda or Cēsis, Rundāle Palace, Jūrmala, and Trakai without rushing hotels.',
+  },
+  {
+    id: 'B03',
+    eyebrow: 'Border Route',
+    title: '3. Tallinn to Riga',
+    desc: 'Direct daily Elron/Vivi train versus frequent Via Baltica coaches and coastal driving.',
+  },
+  {
+    id: 'B04',
+    eyebrow: 'Border Route',
+    title: '4. Riga to Vilnius',
+    desc: 'Coach flexibility, LTG Link winter rail shifts, and detours via Rundāle and Hill of Crosses.',
+  },
+].map((item) => ({ ...item, url: urlOf(item.id), photo: photoOf(item.id) }));
+
+const countrySections = (['Estonia', 'Latvia', 'Lithuania'] as const).map((key) => {
+  const meta = COUNTRY_META[key];
+  const subIds =
+    key === 'Estonia'
+      ? ['P5', 'E01', 'E02', 'E03', 'E22', 'E20', 'E34']
+      : key === 'Latvia'
+        ? ['P7', 'L01', 'L02', 'L03', 'L15', 'L16', 'L28']
+        : ['P9', 'T01', 'T02', 'T03', 'T15', 'T16', 'T28'];
+  const subLinks = resolveGuideLinks(subIds, allGuides);
+  return { ...meta, photo: photoOf(meta.pillarId), subLinks };
+});
+
+const hubPoints = [
+  { name: 'Tallinn', id: 'P5', lat: 59.437, lng: 24.7536, description: 'Old Town, Toompea & ferries' },
+  { name: 'Tartu', id: 'E22', lat: 58.3776, lng: 26.729, description: 'University city & ERM museum' },
+  { name: 'Riga', id: 'P7', lat: 56.9496, lng: 24.1052, description: 'Vecrīga, Art Nouveau & market' },
+  { name: 'Sigulda', id: 'L15', lat: 57.1537, lng: 24.8598, description: 'Gauja Valley & Turaida Castle' },
+  { name: 'Jūrmala', id: 'L16', lat: 56.9711, lng: 23.7975, description: 'Baltic beach & timber villas' },
+  { name: 'Vilnius', id: 'P9', lat: 54.6872, lng: 25.2797, description: 'Baroque lanes, Užupis & hills' },
+  { name: 'Trakai', id: 'T15', lat: 54.6522, lng: 24.9334, description: 'Island castle on Lake Galvė' },
+  { name: 'Curonian Spit', id: 'T16', lat: 55.3086, lng: 21.0029, description: 'UNESCO dunes & Nida village' },
+];
+
+const regionMapConfig: MapConfig = {
+  mode: 'pins',
+  zoom: 6,
+  center: [56.95, 23.95],
+  caption: 'Key destinations across Estonia, Latvia, and Lithuania covered in our published guides.',
+  points: hubPoints.map((p, i) => ({
+    name: p.name,
+    lat: p.lat,
+    lng: p.lng,
+    order: i + 1,
+    description: p.description,
+  })),
+};
+
+const airportCards = [
+  { id: 'E06', label: 'Estonia · Arrival', title: 'Tallinn Airport to Old Town', desc: 'Tram T2/T4 (€2.00), Bus 2, Bolt, and taxi rate warnings.' },
+  { id: 'L05', label: 'Latvia · Arrival', title: 'Riga Airport to city center', desc: 'Bus 22 (€1.50 pre-bought / €1.81 card), passes, and taxis.' },
+  { id: 'T05', label: 'Lithuania · Arrival', title: 'Vilnius Airport to Old Town', desc: 'Bus 3G (€1.25), 7-minute train, and ride-hailing options.' },
+  { id: 'E20', label: 'Day Trip · Ferry', title: 'Tallinn to Helsinki by ferry', desc: 'Terminals A & D, 2–2.5 hr fast shuttles, and day-cruise tips.' },
+].map((a) => ({ ...a, url: urlOf(a.id), photo: photoOf(a.id) }));
+
+const dayTripQuickLinks = resolveGuideLinks(['E19', 'L14', 'T14', 'L15', 'L16', 'T15', 'T16', 'E22'], allGuides);
+
+const weatherCities = [
+  { city: 'Tallinn', country: 'Estonia', url: urlOf('E34'), jan: '-1° / -6°C', jul: '21–22° / 12°C', lightJan: '~6h', lightJul: '~18h' },
+  { city: 'Riga', country: 'Latvia', url: urlOf('L28'), jan: '0° / -5°C', jul: '22° / 13–14°C', lightJan: '~7h', lightJul: '~17.5h' },
+  { city: 'Vilnius', country: 'Lithuania', url: urlOf('T28'), jan: '-2° / -7°C', jul: '23° / 13–14°C', lightJan: '~7.5h', lightJul: '~17h' },
+];
+
+const cityItineraries = [
+  { id: 'E04', label: 'Tallinn · 1 Day', title: 'One day in Tallinn from a cruise or ferry', desc: 'A realistic port-to-Old-Town loop around Terminals A and D, Toompea, and return buffers.' },
+  { id: 'E05', label: 'Tallinn · 2–3 Days', title: '2 or 3 days in Tallinn without rushing', desc: 'Group Old Town, Kalamaja, Kadriorg, and Seaplane Harbour cleanly with zero backtracking.' },
+  { id: 'L04', label: 'Riga · 1–3 Days', title: '1, 2 or 3 days in Riga at an easy pace', desc: 'Pair Vecrīga, Art Nouveau streets, and Central Market with a Jūrmala or Sigulda day trip.' },
+  { id: 'T04', label: 'Vilnius · 1–3 Days', title: '1, 2 or 3 days in Vilnius neighborhood by neighborhood', desc: 'Follow the Old Town spine, Užupis, and museums, then add Trakai or Kaunas by train.' },
+].map((item) => ({ ...item, url: urlOf(item.id), photo: photoOf(item.id) }));
+
+const plannerTargets = Object.fromEntries(
+  ['P1', 'P2', 'B01', 'B02', 'B03', 'B04', 'P10', 'B05', 'B06'].map((id) => [id, urlOf(id)])
+);
+
+const homeJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.tagline,
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${SITE.url}/search/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
+};
+
+const accordionItems = [
+  {
+    heading: 'Entry rules, EES & ETIAS',
+    body: 'Estonia, Latvia, and Lithuania are in the Schengen Area (90 days in any 180 days combined). The EU Entry/Exit System (EES) became fully operational on April 10, 2026, replacing manual passport stamps with biometric checks. ETIAS is not yet active (fee set at €20 for future launch).',
+  },
+  {
+    heading: 'Getting between Tallinn, Riga & Vilnius',
+    body: 'Most first-time visitors connect the three capitals by intercity coach, cross-border train (direct Elron/Vivi Tallinn to Riga is €29.00 online), or targeted rental car. Rail Baltica has no passenger service yet, so always check live operator schedules.',
+  },
+  {
+    heading: 'Currency & daily costs',
+    body: 'All three Baltic states use the euro (€). Contactless bank cards work widely in cities; carry €20 to €50 in small euro notes as backup for rural markets, smaller buses, or island cafes.',
+  },
+  {
+    heading: 'Best time to visit',
+    body: 'May and September offer long daylight, open coastal trails, and calmer Old Towns. June to August brings peak warmth and daily museum schedules, while November to March is quietest with shorter daylight and holiday closures.',
+  },
+  {
+    heading: 'Distances, units & research standards',
+    body: 'BalticTourism writes in American English, lists prices in euros (€), and shows distances in kilometers with miles in brackets. Every guide is researched from official operators, museums, and government sources with dated prices.',
+  },
+];
+---
+
+<BaseLayout
+  title="BalticTourism: Practical Travel Guides for Estonia, Latvia & Lithuania"
+  description="Independent travel planning guide for Estonia, Latvia, and Lithuania. 44 detailed guides with verified 2026 euro fares, routes, interactive maps, and seasonal planning advice."
+  canonicalPath="/"
+  jsonLd={homeJsonLd}
+>
+  <!-- 1. PHOTO-LED EDITORIAL HERO BANNER -->
+  <section class="hero-band">
+    <div class="container">
+      <div class="hero-banner">
+        <img
+          src="/images/guides/home-baltic-skyline.jpg"
+          alt="Historic medieval rooftops, church spires, and coastal skyline across the Baltics"
+          class="hero-bg-img"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">Estonia &middot; Latvia &middot; Lithuania</p>
+          <h1 class="hero-h1">Your practical guide to the Baltics</h1>
+          <p class="hero-lead">
+            {visible.length} researched travel guides covering Tallinn, Riga, Vilnius, trains, ferries, national parks, and realistic 2026 budgets in euros.
+          </p>
+          <div class="hero-ctas">
+            <a href={urlOf('P1')} class="btn hero-btn-solid">Start planning &rsaquo;</a>
+            <a href={urlOf('B01')} class="btn btn-outline-light">7-day itinerary</a>
+            <a href="/search/" class="btn btn-outline-light">Search all {visible.length} guides</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUICK ACCESS UTILITY STRIP -->
+  <section class="home-section compact-top">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-heading">Plan a smooth Baltic trip</h2>
+          <p class="section-sub">Essential entry, timing, transport, and budget information before you book.</p>
+        </div>
+        <a href={urlOf('P1')} class="text-link">Baltics overview &rsaquo;</a>
+      </div>
+
+      <div class="utility-grid">
+        {serviceCards.map((s) => (
+          <a href={s.url} class="utility-card">
+            <span class="utility-icon" aria-hidden="true">
+              {s.icon === 'passport' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8 17h8"/></svg>
+              )}
+              {s.icon === 'sun' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+              )}
+              {s.icon === 'train' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 11h14M8 21l2-3M16 21l-2-3"/><circle cx="9" cy="14.5" r=".8"/><circle cx="15" cy="14.5" r=".8"/></svg>
+              )}
+              {s.icon === 'wallet' && (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 14h2"/></svg>
+              )}
+            </span>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+            <span class="utility-arrow" aria-hidden="true">&rsaquo;</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TOP 4 ROUTES & CONNECTIONS (PHOTO + SOLID BRAND PANEL) -->
+  <section class="home-section" id="itineraries">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-heading">Top 4 routes to start with</h2>
+          <p class="section-sub">The core north-to-south itineraries and cross-border links across all three capitals.</p>
+        </div>
+        <a href={urlOf('P2')} class="text-link">All itineraries &rsaquo;</a>
+      </div>
+
+      <div class="top-four-grid">
+        {topFour.map((item) => (
+          <a href={item.url} class="feature-card">
+            <div class="feature-media">
+              <PhotoSlot photo={item.photo} aspect="16 / 10" showCredit={false} />
+            </div>
+            <div class="feature-body">
+              <span class="feature-eyebrow">{item.eyebrow}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span class="feature-cta">Read guide &rsaquo;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE REGION MAP + CLICKABLE DESTINATION INDEX -->
+  <section class="home-section bg-paper" id="map">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-heading">Explore by destination</h2>
+          <p class="section-sub">Get to know Estonia, Latvia, and Lithuania one city, park, or coastline at a time.</p>
+        </div>
+        <a href="/search/" class="text-link">Browse all guides &rsaquo;</a>
+      </div>
+
+      <RouteMap config={regionMapConfig} title="Baltics Destination Map" showHeader={false} showLegend={false} />
+
+      <div class="hub-index-grid">
+        {hubPoints.map((pt, idx) => (
+          <a href={urlOf(pt.id)} class="hub-index-link">
+            <span class="hub-num">{idx + 1}</span>
+            <span>
+              <strong>{pt.name}</strong>
+              <small>{pt.description}</small>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PLAN AHEAD BY COUNTRY (WITH SUB-GUIDE INTERNAL LINKS) -->
+  <section class="home-section" id="countries">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-heading">Explore by country</h2>
+          <p class="section-sub">Jump directly into country pillars, city guides, walks, hotels, and day trips.</p>
+        </div>
+      </div>
+
+      <div class="country-grid">
+        {countrySections.map((c) => (
+          <article class="country-panel">
+            <a href={c.url} class="country-top-link" style={`background: ${c.color};`}>
+              <PhotoSlot photo={c.photo} aspect="16 / 10" darkBg={true} showCredit={false} />
+              <div class="country-top-copy">
+                <h3>{c.name}</h3>
+                <p>{c.tagline}</p>
+                <span class="feature-cta">Explore {c.name} &rsaquo;</span>
+              </div>
+            </a>
+            <div class="country-sublinks">
+              <div class="sublinks-label">Popular {c.name} guides</div>
+              <ul>
+                {c.subLinks.map((lk) => (
+                  <li>
+                    <a href={lk.url}>{lk.title.split(':')[0]}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. AIRPORTS, TRANSFERS & DAY TRIPS -->
+  <section class="home-section bg-paper" id="airports">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-heading">Airports, ferries &amp; day trips</h2>
+          <p class="section-sub">Verified public transit routes into every capital plus the easiest car-free excursions.</p>
+        </div>
+        <a href={urlOf('P3')} class="text-link">Transport hub &rsaquo;</a>
+      </div>
+
+      <div class="airports-grid">
+        {airportCards.map((card) => (
+          <a href={card.url} class="white-story-card">
+            <div class="story-media">
+              <PhotoSlot photo={card.photo} aspect="16 / 10" showCredit={false} />
+            </div>
+            <div class="white-story-body">
+              <span class="story-label">{card.label}</span>
+              <h3>{card.title}</h3>
+              <p>{card.desc}</p>
+              <span class="card-more">Read guide &rsaquo;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="daytrip-bar">
+        <span class="daytrip-bar-label">Quick day-trip links:</span>
+        <div class="daytrip-pills">
+          {dayTripQuickLinks.map((lk) => (
+            <a href={lk.url}>{lk.cityArea || lk.title.split(':')[0]}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SEASONAL WEATHER & DAYLIGHT SNAPSHOT -->
+  <section class="home-section" id="weather">
+    <div class="container">
+      <div class="weather-strip">
+        <div class="weather-lead">
+          <h2 class="section-heading">Typical weather &amp; daylight</h2>
+          <p class="section-sub">Northern daylight swings from 6 hours in winter to 18 hours near midsummer.</p>
+          <a href={urlOf('B06')} class="text-link" style="margin-top: 0.75rem; display: inline-block;">
+            Full seasonal guide &rsaquo;
+          </a>
+        </div>
+        <div class="weather-cards">
+          {weatherCities.map((w) => (
+            <a href={w.url} class="weather-card">
+              <div class="weather-city">{w.city} <span>{w.country}</span></div>
+              <dl class="weather-stats">
+                <div><dt>Jan avg</dt><dd>{w.jan}</dd></div>
+                <div><dt>Jul avg</dt><dd>{w.jul}</dd></div>
+                <div><dt>Jan light</dt><dd>{w.lightJan}</dd></div>
+                <div><dt>Jun light</dt><dd>{w.lightJul}</dd></div>
+              </dl>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SPLIT TRIP PLANNER CARD -->
+  <section class="home-section bg-paper" id="planner">
+    <div class="container">
+      <div class="promo-split">
+        <div class="promo-left">
+          <span class="eyebrow-box">Quick Trip Planner</span>
+          <h2>Find the right starting guide in seconds</h2>
+          <p>Choose your trip length, preferred transport, and priority to jump straight to the guide built for your schedule.</p>
+
+          <form id="trip-planner-form" class="planner-form" data-targets={JSON.stringify(plannerTargets)}>
+            <label class="pf-field">
+              <span>Trip length</span>
+              <select name="days" id="pf-days">
+                <option value="5">4–5 days (two capitals)</option>
+                <option value="7" selected>6–8 days (all three capitals)</option>
+                <option value="10">9–11 days (slower + day trips)</option>
+                <option value="14">12–14 days (cities, islands &amp; dunes)</option>
+              </select>
+            </label>
+            <label class="pf-field">
+              <span>Transport</span>
+              <select name="transport" id="pf-transport">
+                <option value="transit" selected>Bus &amp; train (no car)</option>
+                <option value="car">Rental car / road trip</option>
+                <option value="unsure">Not sure yet</option>
+              </select>
+            </label>
+            <label class="pf-field">
+              <span>Main priority</span>
+              <select name="focus" id="pf-focus">
+                <option value="route" selected>Day-by-day itinerary</option>
+                <option value="costs">Realistic trip budget</option>
+                <option value="visas">Entry rules &amp; EES/ETIAS</option>
+                <option value="season">Best time to visit</option>
+                <option value="overview">First-timer overview</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.3rem;">
+              Open recommended guide &rsaquo;
+            </button>
+          </form>
+
+          <div class="planner-result" id="planner-result" aria-live="polite">
+            <p id="planner-text">
+              <strong>Recommended:</strong> 7-day classic Tallinn &rarr; Riga &rarr; Vilnius itinerary.
+            </p>
+            <a id="planner-link" href={plannerTargets.B01} class="text-link">Go to guide &rsaquo;</a>
+          </div>
+        </div>
+
+        <div class="promo-right">
+          <PhotoSlot photo={HOME_PROMO_PHOTO} aspect="4 / 3" showCredit={false} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SHORT CITY ITINERARIES (1–3 DAYS) -->
+  <section class="home-section" id="city-itineraries">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-heading">Short city itineraries (1–3 days)</h2>
+          <p class="section-sub">Focused daily routes for Tallinn, Riga, and Vilnius, whether you have one port day or a long weekend.</p>
+        </div>
+        <a href={urlOf('P2')} class="text-link">All itineraries &rsaquo;</a>
+      </div>
+
+      <div class="airports-grid">
+        {cityItineraries.map((card) => (
+          <a href={card.url} class="white-story-card">
+            <div class="story-media">
+              <PhotoSlot photo={card.photo} aspect="16 / 10" showCredit={false} />
+            </div>
+            <div class="white-story-body">
+              <span class="story-label">{card.label}</span>
+              <h3>{card.title}</h3>
+              <p>{card.desc}</p>
+              <span class="card-more">Read guide &rsaquo;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. EDITORIAL STANDARDS & TRUST STRIP -->
+  <section class="standards-section" id="standards" aria-labelledby="standards-heading">
+    <div class="container">
+      <div class="standards-head">
+        <h2 id="standards-heading" class="section-heading">How these guides are researched</h2>
+        <p class="section-sub">Clear sourcing and practical standards across all {visible.length} published guides.</p>
+      </div>
+      <div class="standards-grid">
+        <div class="standards-item">
+          <h3>Official operator sources</h3>
+          <p>Routes, transit passes, ferry terminals, and border rules are checked directly against national rail, bus, museum, and government pages.</p>
+          <a href="/about/" class="text-link">About BalticTourism &rsaquo;</a>
+        </div>
+        <div class="standards-item">
+          <h3>Dated 2026 euro prices</h3>
+          <p>Fares and ticket prices are written in euros (€) with distances in kilometers (and miles in brackets) so you can budget without guesswork.</p>
+          <a href="/contact/" class="text-link">Report a price change &rsaquo;</a>
+        </div>
+        <div class="standards-item">
+          <h3>Independent &amp; transparent</h3>
+          <p>BalticTourism is an independent guide, not an official tourist board. Commercial links, where added, are clearly disclosed.</p>
+          <a href="/affiliate-disclosure/" class="text-link">Affiliate disclosure &rsaquo;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. TRAVEL INFORMATION ACCORDION -->
+  <InfoAccordion title="Baltics Travel Information" items={accordionItems} fullBleed={true} />
+</BaseLayout>
+
+<style>
+  /* Hero Banner */
+  .hero-band {
+    padding: 1.5rem 0 1rem;
+    background: var(--white);
+  }
+
+  .hero-banner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 410px;
+    display: flex;
+    align-items: center;
+    background: var(--navy-dark);
+  }
+
+  @media (min-width: 768px) {
+    .hero-banner {
+      min-height: 470px;
+    }
+  }
+
+  .hero-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(0, 42, 58, 0.86) 0%,
+      rgba(0, 58, 80, 0.68) 48%,
+      rgba(0, 42, 58, 0.22) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2.75rem 1.75rem;
+    max-width: 600px;
+    color: var(--white);
+  }
+
+  @media (min-width: 768px) {
+    .hero-content {
+      padding: 3.5rem 3.5rem;
+    }
+  }
+
+  .hero-eyebrow {
+    margin: 0 0 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  .hero-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.15rem, 4.6vw, 3.45rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--white);
+    margin: 0 0 1rem;
+  }
+
+  .hero-lead {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.92);
+    margin: 0 0 1.75rem;
+    max-width: 48ch;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero-btn-solid {
+    background: var(--white);
+    color: var(--navy-dark);
+    border-color: var(--white);
+  }
+
+  .hero-btn-solid:hover {
+    background: var(--pine-mist);
+    border-color: var(--pine-mist);
+    color: var(--navy-dark);
+  }
+
+  /* Section Chrome */
+  .home-section {
+    padding: 3.5rem 0;
+  }
+
+  .compact-top {
+    padding-top: 2.5rem;
+  }
+
+  .bg-paper {
+    background: var(--paper);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-head-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.6rem;
+  }
+
+  .section-sub {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+  }
+
+  .text-link {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .text-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Utility Service Cards */
+  .utility-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .utility-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .utility-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .utility-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.35rem 1.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .utility-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  .utility-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--navy);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.35rem;
+  }
+
+  .utility-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .utility-card p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    padding-right: 1rem;
+  }
+
+  .utility-arrow {
+    position: absolute;
+    right: 1.15rem;
+    bottom: 1rem;
+    font-size: 1.3rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  /* Top 4 Feature Cards (Visit Dubai style photo + solid teal footer) */
+  .top-four-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .top-four-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .top-four-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .feature-card {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--white);
+    text-decoration: none;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(0, 58, 80, 0.18);
+  }
+
+  .feature-media :global(.photo-frame) {
+    border-radius: 0;
+  }
+
+  .feature-body {
+    padding: 1.2rem 1.25rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.45rem;
+  }
+
+  .feature-eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .feature-body h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--white);
+  }
+
+  .feature-body p {
+    margin: 0;
+    font-size: 0.87rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.88);
+    flex: 1;
+  }
+
+  .feature-cta {
+    margin-top: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* Hub Index Grid under Map (minimal editorial list) */
+  .hub-index-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem 1.75rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (min-width: 600px) {
+    .hub-index-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 960px) {
+    .hub-index-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .hub-index-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.35rem 0;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .hub-index-link:hover strong {
+    color: var(--navy);
+    text-decoration: underline;
+  }
+
+  .hub-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.74rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .hub-index-link strong {
+    display: block;
+    font-size: 0.94rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .hub-index-link small {
+    display: block;
+    font-size: 0.81rem;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  /* Country Panels */
+  .country-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .country-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .country-panel {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .country-top-link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--white);
+  }
+
+  .country-top-link :global(.photo-frame) {
+    border-radius: 0;
+  }
+
+  .country-top-copy {
+    padding: 1.25rem 1.35rem 1.35rem;
+  }
+
+  .country-top-copy h3 {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-serif);
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  .country-top-copy p {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .country-sublinks {
+    padding: 1.1rem 1.35rem 1.3rem;
+    background: var(--white);
+  }
+
+  .sublinks-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    margin-bottom: 0.55rem;
+  }
+
+  .country-sublinks ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.38rem;
+  }
+
+  .country-sublinks a {
+    font-size: 0.9rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+
+  .country-sublinks a:hover {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+
+  /* Airports & Day Trips */
+  .airports-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .airports-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .airports-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .white-story-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .white-story-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+  }
+
+  .story-media :global(.photo-frame) {
+    border-radius: 0;
+  }
+
+  .white-story-body {
+    padding: 1.1rem 1.2rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.4rem;
+  }
+
+  .story-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  .white-story-body h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .white-story-body p {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--ink-muted);
+    line-height: 1.48;
+    flex: 1;
+  }
+
+  .card-more {
+    margin-top: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .daytrip-bar {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+  }
+
+  .daytrip-bar-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .daytrip-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .daytrip-pills a {
+    font-size: 0.82rem;
+    color: var(--navy);
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 0.25rem 0.75rem;
+    text-decoration: none;
+  }
+
+  .daytrip-pills a:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  /* Weather Strip */
+  .weather-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .weather-strip {
+      grid-template-columns: 310px 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .weather-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .weather-cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .weather-card {
+    display: block;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s ease;
+  }
+
+  .weather-card:hover {
+    border-color: var(--navy);
+  }
+
+  .weather-city {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+
+  .weather-city span {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-left: 0.35rem;
+  }
+
+  .weather-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+  }
+
+  .weather-stats dt {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  .weather-stats dd {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+  }
+
+  /* Planner Split Card */
+  .promo-split {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  @media (min-width: 900px) {
+    .promo-split {
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .promo-left {
+    padding: 2.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .promo-left {
+      padding: 2.75rem 3rem;
+    }
+  }
+
+  .promo-left h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .promo-left > p {
+    margin: 0 0 0.4rem;
+    font-size: 0.94rem;
+    color: var(--ink-muted);
+    max-width: 48ch;
+  }
+
+  .planner-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  @media (min-width: 560px) {
+    .planner-form {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .planner-form button {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .pf-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pf-field select {
+    width: 100%;
+    padding: 0.6rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+  }
+
+  .planner-result {
+    margin-top: 0.4rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .planner-result p {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .promo-right {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .promo-right :global(.photo-slot),
+  .promo-right :global(.photo-frame) {
+    height: 100%;
+    border-radius: 0;
+  }
+
+  /* Editorial Standards & Trust Strip */
+  .standards-section {
+    padding: 3.25rem 0 0.5rem;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+
+  .standards-head {
+    margin-bottom: 1.75rem;
+  }
+
+  .standards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  @media (min-width: 768px) {
+    .standards-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.25rem;
+    }
+  }
+
+  .standards-item {
+    border-top: 2px solid var(--navy);
+    padding-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .standards-item h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .standards-item p {
+    margin: 0 0 0.25rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    flex: 1;
+  }
+
+</style>
+
+<script>
+  const form = document.getElementById('trip-planner-form') as HTMLFormElement | null;
+  if (form) {
+    const targets = JSON.parse(form.dataset.targets || '{}') as Record<string, string>;
+    const textEl = document.getElementById('planner-text')!;
+    const linkEl = document.getElementById('planner-link') as HTMLAnchorElement;
+
+    const update = () => {
+      const days = (document.getElementById('pf-days') as HTMLSelectElement).value;
+      const transport = (document.getElementById('pf-transport') as HTMLSelectElement).value;
+      const focus = (document.getElementById('pf-focus') as HTMLSelectElement).value;
+
+      let key = 'B01';
+      let msg = '7-day classic Tallinn → Riga → Vilnius itinerary.';
+
+      if (focus === 'costs') {
+        key = 'P10';
+        msg = 'Baltics trip cost overview with daily budgets in EUR.';
+      } else if (focus === 'visas') {
+        key = 'B05';
+        msg = 'Schengen 90/180 rules, EES biometric checks, and ETIAS status.';
+      } else if (focus === 'season') {
+        key = 'B06';
+        msg = 'Best time to visit the Baltics by weather, daylight, and crowds.';
+      } else if (focus === 'overview') {
+        key = 'P1';
+        msg = 'First-time Baltics planning overview covering all three countries.';
+      } else if (days === '5') {
+        key = 'P2';
+        msg = '4–5 day route guidance pairing two Baltic capitals without rushing.';
+      } else if (days === '10') {
+        key = 'B02';
+        msg = '10-day Baltic itinerary with Tartu, Gauja Valley, Jūrmala, and Trakai.';
+      } else if (days === '14') {
+        key = 'P2';
+        msg = '14-day route overview through capitals, islands, and dunes.';
+      } else if (transport === 'unsure') {
+        key = 'B03';
+        msg = 'Compare bus, train, and car options between Tallinn and Riga.';
+      }
+
+      textEl.innerHTML = `<strong>Recommended:</strong> ${msg}`;
+      linkEl.href = targets[key] || '/search/';
+    };
+
+    form.addEventListener('change', update);
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      update();
+      window.location.href = linkEl.href;
+    });
+  }
+</script>

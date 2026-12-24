@@ -1,0 +1,31 @@
+---
+import GuideShell from './GuideShell.astro';
+import TrailTable from '@/components/blocks/TrailTable.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import CarRentalBox from '@/components/blocks/CarRentalBox.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.trailTable && <TrailTable {...data.trailTable} />}
+    {data.map && <RouteMap config={{ ...data.map, mode: 'pins' }} title="Trailhead & Park Map" />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <CarRentalBox offerKey="car-default" />
+  </Fragment>
+</GuideShell>

@@ -1,0 +1,6 @@
+---
+import AffiliateBox from './AffiliateBox.astro';
+interface Props { offerKey?: string; previewIfEmpty?: boolean; }
+const { offerKey = 'hotel-default', previewIfEmpty = false } = Astro.props;
+---
+<AffiliateBox offerKey={offerKey} previewIfEmpty={previewIfEmpty} />

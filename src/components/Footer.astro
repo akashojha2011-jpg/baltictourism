@@ -1,0 +1,196 @@
+---
+import { SITE } from '@/data/site';
+import { getCollection } from 'astro:content';
+import { resolveGuideLinks } from '@/lib/links';
+
+const allGuides = await getCollection('guides');
+
+const planLinks = resolveGuideLinks(['P1', 'P2', 'P3', 'P10', 'B01', 'B02', 'B05'], allGuides);
+const destLinks = resolveGuideLinks(['P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'E22', 'T16'], allGuides);
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="/" class="footer-logo" aria-label="BalticTourism home">
+        <img src="/images/baltictourism-logo.png" alt="BalticTourism" width="793" height="140" class="footer-logo-img" />
+      </a>
+      <p class="footer-disclaimer">
+        {SITE.disclaimerLong}
+      </p>
+      <p class="footer-note">
+        Prices, timetables, opening hours, and border rules change. Always verify critical bookings directly with the official operator linked on each guide.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Plan Your Trip</h2>
+      <ul class="footer-list">
+        <li><a href="/#planner">Trip Planner</a></li>
+        <li><a href="/search/">Search All Guides</a></li>
+        {planLinks.map((lk) => (
+          <li>
+            <a href={lk.url}>
+              {lk.title.split(':')[0]}
+              {lk.isDraft && <span class="footer-draft">Draft</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">Top Destinations</h2>
+      <ul class="footer-list">
+        {destLinks.length > 0 ? (
+          destLinks.map((lk) => (
+            <li>
+              <a href={lk.url}>
+                {lk.cityArea || lk.country}
+                {lk.isDraft && <span class="footer-draft">Draft</span>}
+              </a>
+            </li>
+          ))
+        ) : (
+          <>
+            <li><a href="/#countries">Estonia</a></li>
+            <li><a href="/#countries">Latvia</a></li>
+            <li><a href="/#countries">Lithuania</a></li>
+          </>
+        )}
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-heading">About &amp; Legal</h2>
+      <ul class="footer-list">
+        <li><a href="/about/">About BalticTourism</a></li>
+        <li><a href="/contact/">Contact &amp; Corrections</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>&copy; BalticTourism. Independent travel guide: not an official tourist board.</p>
+    <p>Maps &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a> contributors. Photos credited per image via Wikimedia Commons.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--white);
+    color: var(--ink);
+    padding: 3.5rem 0 2rem;
+    margin-top: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+    }
+  }
+
+  .footer-logo {
+    display: inline-block;
+    text-decoration: none;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .footer-logo-img {
+    display: block;
+    height: 36px;
+    width: auto;
+  }
+
+  .footer-disclaimer {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    margin: 0 0 0.9rem;
+    max-width: 42ch;
+  }
+
+  .footer-note {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin: 0;
+    max-width: 42ch;
+  }
+
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin: 0 0 1rem;
+  }
+
+  .footer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-list li {
+    margin-bottom: 0.55rem;
+  }
+
+  .footer-list a {
+    color: var(--ink-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .footer-list a:hover {
+    color: var(--navy);
+    text-decoration: underline;
+  }
+
+  .footer-draft {
+    font-family: var(--font-sans);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    background: var(--amber-soft);
+    color: var(--amber-deep);
+    padding: 0.08rem 0.35rem;
+    border-radius: 3px;
+  }
+
+  .footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-bottom a {
+    color: var(--navy);
+  }
+</style>

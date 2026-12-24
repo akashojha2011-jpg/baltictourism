@@ -1,0 +1,130 @@
+---
+interface SourceItem {
+  label: string;
+  url?: string;
+  checkedDate: string;
+  verified?: boolean;
+  note?: string;
+}
+
+interface Props {
+  sources: SourceItem[];
+  lastChecked?: string;
+}
+
+const { sources, lastChecked } = Astro.props;
+---
+
+<section class="sources-box" aria-label="Official sources and verification status">
+  <div class="sources-head">
+    <h2 class="sources-title">Official Sources</h2>
+    {lastChecked ? (
+      <span class="source-date">Last checked {lastChecked}</span>
+    ) : (
+      <span class="source-date is-unverified">Not yet verified</span>
+    )}
+  </div>
+  <p class="sources-intro">
+    Every price, timetable, opening hour, and border rule on BalticTourism is researched from official operators and public agencies, never invented from memory or claims of personal visits.
+  </p>
+
+  {sources.length > 0 ? (
+    <ul class="sources-list">
+      {sources.map((src) => (
+        <li>
+          <div>
+            {src.url ? (
+              <a href={src.url} rel="noopener noreferrer" target="_blank">
+                {src.label}
+              </a>
+            ) : (
+              <strong>{src.label}</strong>
+            )}
+            {src.note && <span class="source-note"> — {src.note}</span>}
+          </div>
+          {src.verified !== false ? (
+            <span class="source-date">Checked {src.checkedDate}</span>
+          ) : (
+            <span class="source-date is-unverified">Not yet verified</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="sources-empty">
+      No official sources linked yet. This page stays a draft until every factual claim is verified and dated.
+    </p>
+  )}
+</section>
+
+<style>
+  .sources-box {
+    margin: 2.5rem 0 1.5rem;
+    padding: 1.4rem;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+  }
+
+  .sources-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .sources-title {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+  }
+
+  .sources-intro {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    margin: 0.5rem 0 1rem;
+  }
+
+  .sources-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sources-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+
+  .source-note {
+    color: var(--ink-muted);
+  }
+
+  .source-date {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .source-date.is-unverified {
+    color: #8a5600;
+    font-weight: 600;
+  }
+
+  .sources-empty {
+    margin: 0;
+    font-size: 0.88rem;
+    color: #704704;
+    background: var(--amber-soft);
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-sm);
+  }
+</style>

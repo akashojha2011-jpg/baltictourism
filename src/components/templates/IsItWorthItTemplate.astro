@@ -1,0 +1,39 @@
+---
+import GuideShell from './GuideShell.astro';
+import ComparisonTable from '@/components/blocks/ComparisonTable.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.comparisonTable && <ComparisonTable {...data.comparisonTable} />}
+  </Fragment>
+
+  <slot />
+</GuideShell>
+
+<style>
+  .short-verdict {
+    background: var(--amber-soft);
+    border: 1px solid #e6c675;
+    border-left: 4px solid var(--amber-deep);
+    border-radius: var(--radius-md);
+    padding: 1.2rem 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .short-verdict p {
+    margin: 0.55rem 0 0;
+    font-weight: 500;
+  }
+</style>

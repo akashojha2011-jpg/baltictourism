@@ -1,0 +1,68 @@
+---
+interface Props {
+  title?: string;
+  points?: string[];
+  summary?: string;
+}
+
+const { title = 'Quick Answer', points = [], summary = '' } = Astro.props;
+
+// Prefer explicit curated bullets; fallback gracefully to short sentence splits (max 6).
+const items = (
+  points.length > 0
+    ? points
+    : summary
+        .split(/(?<=[.!?])\s+/)
+        .map((s) => s.trim())
+        .filter(Boolean)
+).slice(0, 6);
+---
+
+{items.length > 0 && (
+  <aside class="quick-answer-box" aria-label={title}>
+    <div class="qa-heading">{title}</div>
+    <ul class="qa-list">
+      {items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .quick-answer-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+    border-radius: var(--radius-sm);
+    padding: 1.1rem 1.3rem;
+    margin: 0 0 1.75rem;
+    color: var(--ink);
+  }
+
+  .qa-heading {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--navy);
+    margin: 0 0 0.55rem;
+  }
+
+  .qa-list {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .qa-list li {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    margin-bottom: 0.32rem;
+    color: var(--ink);
+  }
+
+  .qa-list li:last-child {
+    margin-bottom: 0;
+  }
+</style>

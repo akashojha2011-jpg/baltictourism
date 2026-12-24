@@ -1,0 +1,47 @@
+---
+import type { AreaRow } from '@/data/blocks/types';
+
+interface Props {
+  title?: string;
+  caption?: string;
+  rows: AreaRow[];
+}
+
+const { title = 'Neighborhood Comparison', caption, rows } = Astro.props;
+---
+
+<section class="data-card" aria-label={title}>
+  <div class="data-card-header">
+    <div>
+      <h3 class="data-card-title">{title}</h3>
+      {caption && <p class="data-card-caption">{caption}</p>}
+    </div>
+    <span class="eyebrow-tag">Typical nightly EUR</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">Best For</th>
+          <th scope="col">Nightly Range</th>
+          <th scope="col">Atmosphere</th>
+          <th scope="col">Pros</th>
+          <th scope="col">Trade-Offs</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td><strong>{row.area}</strong></td>
+            <td>{row.bestFor}</td>
+            <td style="white-space: nowrap; font-family: var(--font-mono); font-weight: 600;">{row.nightlyEur}</td>
+            <td>{row.atmosphere}</td>
+            <td>{row.pros}</td>
+            <td>{row.tradeOffs}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

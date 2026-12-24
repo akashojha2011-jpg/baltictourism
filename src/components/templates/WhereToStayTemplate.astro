@@ -1,0 +1,31 @@
+---
+import GuideShell from './GuideShell.astro';
+import AreaComparisonTable from '@/components/blocks/AreaComparisonTable.astro';
+import HotelBox from '@/components/blocks/HotelBox.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const cityKey = guide.data.cityArea.toLowerCase();
+const hotelKey = ['tallinn', 'riga', 'vilnius'].includes(cityKey) ? `hotel-${cityKey}` : 'hotel-default';
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.areaTable && <AreaComparisonTable {...data.areaTable} />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <HotelBox offerKey={hotelKey} />
+  </Fragment>
+</GuideShell>

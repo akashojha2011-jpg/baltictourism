@@ -1,0 +1,50 @@
+---
+import type { ComparisonRow } from '@/data/blocks/types';
+
+interface Props {
+  title?: string;
+  caption?: string;
+  rows: ComparisonRow[];
+}
+
+const { title = 'Options Compared', caption, rows } = Astro.props;
+---
+
+<section class="data-card" aria-label={title}>
+  <div class="data-card-header">
+    <div>
+      <h3 class="data-card-title">{title}</h3>
+      {caption && <p class="data-card-caption">{caption}</p>}
+    </div>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Option</th>
+          <th scope="col">Cost</th>
+          <th scope="col">Key Points</th>
+          <th scope="col">Best For</th>
+          <th scope="col">Skip This If</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td><strong>{row.option}</strong></td>
+            <td style="white-space: nowrap; font-family: var(--font-mono); font-weight: 600;">{row.cost}</td>
+            <td>
+              <ul style="margin: 0; padding-left: 1.1rem;">
+                {row.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </td>
+            <td>{row.bestFor}</td>
+            <td>{row.skipIf || '—'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

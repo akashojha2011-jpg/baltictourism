@@ -1,0 +1,46 @@
+---
+import GuideShell from './GuideShell.astro';
+import PriceTable from '@/components/blocks/PriceTable.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    <div class="research-badge-box">
+      <span class="eyebrow-box">Research Method</span>
+      <p>Selections are researched from official operator websites, museum pages, and regional transit schedules — never claimed as personal visits.</p>
+    </div>
+    {data.priceTable && <PriceTable {...data.priceTable} />}
+    {data.map && <RouteMap config={{ ...data.map, mode: 'pins' }} title="Locations Map" />}
+  </Fragment>
+
+  <slot />
+</GuideShell>
+
+<style>
+  .research-badge-box {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.92rem;
+    color: var(--ink-muted);
+  }
+  .research-badge-box p {
+    margin: 0.5rem 0 0;
+  }
+</style>

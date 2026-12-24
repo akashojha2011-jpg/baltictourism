@@ -1,0 +1,72 @@
+import type { GuideBlockData } from './types';
+
+export const L01_DATA: GuideBlockData = {
+  priceTable: {
+    title: 'Riga Attractions & City Transit Prices (2026)',
+    caption: 'Checked 2026-12-22 against official municipal, museum, and airport operator pages.',
+    rows: [
+      {
+        item: 'Bus No. 22 from Riga Airport (pre-bought 90-min)',
+        priceEur: '€1.50',
+        notes: 'Rīgas Satiksme / Mobilly app, stop machine, or Narvesen (€1.81 card only onboard driver)',
+        sourceLabel: 'Riga Airport',
+        sourceUrl: 'https://www.riga-airport.com/en/public-transport',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Rīgas Satiksme passes (24h / 3-day / 5-day)',
+        priceEur: '€5.00 / €8.00 / €10.00',
+        notes: 'Covers all trams, trolleybuses, and buses including airport Bus 22',
+        sourceLabel: 'Riga Airport',
+        sourceUrl: 'https://www.riga-airport.com/en/public-transport',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Riga Art Nouveau Center (Alberta iela 12)',
+        priceEur: '€9.00 summer / €5.00 winter',
+        notes: 'May–Sep €9 (€5 disc), Oct–Apr €5 (€3 disc); interior only €6/€3.50; open 10:00–18:00',
+        sourceLabel: 'Riga Art Nouveau Center',
+        sourceUrl: 'https://jugendstils.riga.lv/eng/visit/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Museum of the Occupation of Latvia',
+        priceEur: '€8.00',
+        notes: 'Students €5.00; audio guide +€4.00; free under 7 and Ukrainian citizens',
+        sourceLabel: 'Muzeji.lv / Occupation Museum',
+        sourceUrl: 'https://okupacijasmuzejs.lv/en',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'House of the Blackheads (Melngalvju nams)',
+        priceEur: '€10.00',
+        notes: 'Students/pupils/seniors €6.00; bundled drink upgrades €12–€13',
+        sourceLabel: 'Melngalvju nams',
+        sourceUrl: 'https://www.melngalvjunams.lv/en',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Latvian National Museum of Art (LNMM)',
+        priceEur: '€7.00 (€15.00 combo)',
+        notes: 'Permanent €7 (€3.50 disc); combined w/ temporary halls €15 (€7.50 disc); free last Sunday',
+        sourceLabel: 'LNMM Riga',
+        sourceUrl: 'https://www.lnmm.lv/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'St. Peter’s Church Tower',
+        priceEur: '~€9.00',
+        notes: 'Includes observation deck; church interior only ~€3.00',
+        sourceLabel: 'Riga landmark guide',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+    ],
+  },
+};

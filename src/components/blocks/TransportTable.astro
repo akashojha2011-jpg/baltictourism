@@ -1,0 +1,67 @@
+---
+import type { TransportRow } from '@/data/blocks/types';
+import { formatDistanceKmMi } from '@/data/blocks/dummy';
+
+interface Props {
+  title?: string;
+  caption?: string;
+  rows: TransportRow[];
+}
+
+const { title = 'Transport Options Compared', caption, rows } = Astro.props;
+---
+
+<section class="data-card" aria-label={title}>
+  <div class="data-card-header">
+    <div>
+      <h3 class="data-card-title">{title}</h3>
+      {caption && <p class="data-card-caption">{caption}</p>}
+    </div>
+    <span class="eyebrow-tag">EUR (€) • km (mi)</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Mode / Operator</th>
+          <th scope="col">Time</th>
+          <th scope="col">Distance</th>
+          <th scope="col">Price (EUR)</th>
+          <th scope="col">Frequency</th>
+          <th scope="col">Checked / Book</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td>
+              <strong>{row.mode}</strong>
+              <div style="font-size: 0.82rem; color: var(--ink-muted);">{row.operator}</div>
+              {row.notes && <div style="font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.2rem;">{row.notes}</div>}
+            </td>
+            <td style="white-space: nowrap;">{row.duration}</td>
+            <td style="white-space: nowrap;">{row.distanceKm !== undefined ? formatDistanceKmMi(row.distanceKm) : '—'}</td>
+            <td style="min-width: 135px; font-family: var(--font-mono); font-weight: 600; font-size: 0.86rem;">{row.priceEur}</td>
+            <td>{row.frequency}</td>
+            <td>
+              {row.bookingUrl ? (
+                <a href={row.bookingUrl} rel="noopener noreferrer" target="_blank">
+                  {row.bookingLabel || 'Official site'}
+                </a>
+              ) : (
+                <span>{row.bookingLabel || '—'}</span>
+              )}
+              <div style="margin-top: 0.25rem; font-size: 0.78rem; color: var(--ink-muted);">
+                {row.verified ? (
+                  <span>Checked {row.dateChecked}</span>
+                ) : (
+                  <span style="color: #8a5600; font-weight: 600;">{row.dateChecked || 'Not yet verified'}</span>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

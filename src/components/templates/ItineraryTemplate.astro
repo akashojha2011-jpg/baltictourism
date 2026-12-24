@@ -1,0 +1,28 @@
+---
+import GuideShell from './GuideShell.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import TransportTable from '@/components/blocks/TransportTable.astro';
+import PriceTable from '@/components/blocks/PriceTable.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.map && <RouteMap config={{ ...data.map, mode: 'route' }} title="Itinerary Route Map" />}
+    {data.transportTable && <TransportTable {...data.transportTable} title="Transport Between Stops" />}
+    {data.priceTable && <PriceTable {...data.priceTable} title="Estimated Costs (EUR)" />}
+  </Fragment>
+
+  <slot />
+</GuideShell>

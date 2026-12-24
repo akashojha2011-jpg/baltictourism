@@ -1,0 +1,86 @@
+import type { GuideBlockData } from './types';
+
+export const E04_DATA: GuideBlockData = {
+  map: {
+    mode: 'route',
+    center: [59.441, 24.747],
+    zoom: 14,
+    caption: 'Tight one-day loop linking Old City Harbour (Terminals A & D) with Old Town, Toompea, and optional waterfront museum stop.',
+    points: [
+      { name: 'Old City Harbour (Terminals A & D)', lat: 59.4436, lng: 24.7615, order: 1, description: 'Served by Tram T2; walkable toward Viru Gate / Fat Margaret.' },
+      { name: 'Fat Margaret / Great Coastal Gate', lat: 59.4424, lng: 24.7497, order: 2, description: 'Northern Old Town gateway.' },
+      { name: 'Town Hall Square', lat: 59.4372, lng: 24.7453, order: 3, description: 'Core medieval square.' },
+      { name: 'Toompea Viewpoints', lat: 59.4383, lng: 24.7416, order: 4, description: 'Free elevated views over Old Town spires.' },
+      { name: 'Vabamu Museum (Toompea 8b)', lat: 59.4337, lng: 24.7393, order: 5, description: 'Wed–Sun 11:00–18:00, €15 standard (vabamu.ee).' },
+    ],
+  },
+  transportTable: {
+    title: 'Port & City Movement (One-Day Visit)',
+    caption: 'Checked 2026-12-22. Walking handles almost the entire Old Town loop.',
+    rows: [
+      {
+        mode: 'Walking (Harbour to Old Town)',
+        operator: 'Self-guided',
+        duration: '15–20 min approx.',
+        distanceKm: 1.3,
+        priceEur: '€0.00',
+        frequency: 'Anytime',
+        dateChecked: '2026-12-22',
+        verified: true,
+        notes: 'Flat walk from Terminal A/D toward Fat Margaret or Viru Gate.',
+      },
+      {
+        mode: 'Tram T2 (Harbour to central / Airport)',
+        operator: 'TLT (Tallinn transit)',
+        duration: '~10–25 min depending on stop',
+        priceEur: '€2.00 (1-hour ticket)',
+        frequency: 'Frequent daytime service (check TLT live)',
+        bookingLabel: 'airport.ee',
+        bookingUrl: 'https://airport.ee/en/transport/public-transport/',
+        dateChecked: '2026-12-22',
+        verified: true,
+        notes: 'Airport – Old City Harbour – Kopli route; contactless bank card tap accepted.',
+      },
+    ],
+  },
+  priceTable: {
+    title: 'One-Day Tallinn Entry Prices (2026 EUR)',
+    caption: 'Pick at most one or two paid stops so your port day stays relaxed.',
+    rows: [
+      {
+        item: 'Old Town lanes & Toompea viewpoints',
+        priceEur: '€0.00',
+        notes: 'Free year-round outdoor areas.',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'KGB Prison Cells (Pagari 1)',
+        priceEur: '€10.00 standard / €8.00 discount',
+        notes: 'Compact 45–60 min stop; open Wed–Sun 11:00–18:00.',
+        sourceLabel: 'vabamu.ee',
+        sourceUrl: 'https://vabamu.ee/en/visit/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Vabamu Museum (Toompea 8b)',
+        priceEur: '€15.00 standard / €10.00 discount',
+        notes: 'Open Wed–Sun 11:00–18:00.',
+        sourceLabel: 'vabamu.ee',
+        sourceUrl: 'https://vabamu.ee/en/visit/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Seaplane Harbour (Lennusadam)',
+        priceEur: '€22.00 adult',
+        notes: 'Combined Maritime Museum (+ Fat Margaret) is €30.00.',
+        sourceLabel: 'meremuuseum.ee',
+        sourceUrl: 'https://meremuuseum.ee/lennusadam/en/tickets/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+    ],
+  },
+};

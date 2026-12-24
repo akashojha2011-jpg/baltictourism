@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import GuideTemplateRouter from '@/components/templates/GuideTemplateRouter.astro';
+import PhotoSlot from '@/components/blocks/PhotoSlot.astro';
+import {
+  buildBreadcrumbs,
+  getChildGuides,
+  getVisibleGuides,
+  resolveGuideLinks,
+  resolveParentLink,
+  type PlanRegistryEntry,
+} from '@/lib/links';
+import planRegistryRaw from '@/data/plan-registry.json';
+
+export async function getStaticPaths() {
+  const allGuides = await getCollection('guides');
+  const visible = getVisibleGuides(allGuides);
+
+  return visible.map((guide) => ({
+    params: {
+      slug: guide.data.url.replace(/^\/+|\/+$/g, ''),
+    },
+    props: { guide },
+  }));
+}
+
+const { guide } = Astro.props;
+const { Content } = await guide.render();
+const allGuides = await getCollection('guides');
+const registry = planRegistryRaw as PlanRegistryEntry[];
+
+const breadcrumbs = buildBreadcrumbs(guide, allGuides, registry);
+const parentLink = resolveParentLink(guide, allGuides);
+const relatedLinks = resolveGuideLinks(guide.data.linkToIds, allGuides, {
+  limit: 6,
+  excludeId: guide.data.id,
+});
+const sectionGuides = getChildGuides(guide, allGuides);
+---
+
+<GuideTemplateRouter
+  guide={guide}
+  breadcrumbs={breadcrumbs}
+  parentLink={parentLink}
+  relatedLinks={relatedLinks}
+  sectionGuides={sectionGuides}
+>
+  <Content components={{ PhotoSlot }} />
+</GuideTemplateRouter>

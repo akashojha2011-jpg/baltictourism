@@ -1,0 +1,102 @@
+---
+import { AFFILIATE_CONFIG, getAffiliateOffer } from '@/data/affiliates';
+
+interface Props {
+  offerKey: string;
+  previewIfEmpty?: boolean;
+}
+
+const { offerKey, previewIfEmpty = false } = Astro.props;
+const liveOffer = getAffiliateOffer(offerKey);
+const previewOffer = previewIfEmpty ? AFFILIATE_CONFIG[offerKey] : null;
+const offer = liveOffer || previewOffer;
+const isPreview = !liveOffer && Boolean(previewOffer);
+---
+
+{offer && (
+  <aside class="aff-box" aria-label={offer.heading}>
+    <div class="aff-content">
+      <div class="aff-meta">
+        <span class="eyebrow-box">Partner Link • {offer.category}</span>
+        {isPreview && (
+          <span class="badge badge-draft">Hidden on live pages until URL set</span>
+        )}
+      </div>
+      <h3>{offer.heading}</h3>
+      <p>{offer.description}</p>
+      <p class="aff-disclosure">
+        Affiliate disclosure: BalticTourism may earn a commission if you book through this link, at no extra cost to you.
+        {' '}<a href="/affiliate-disclosure/">Learn more</a>.
+      </p>
+    </div>
+
+    <div class="aff-action">
+      {liveOffer ? (
+        <a
+          href={liveOffer.url}
+          class="btn btn-amber"
+          rel="sponsored nofollow noopener"
+          target="_blank"
+        >
+          {liveOffer.ctaLabel}
+        </a>
+      ) : (
+        <span class="btn btn-outline btn-sm" aria-disabled="true">
+          {offer.ctaLabel} (no URL)
+        </span>
+      )}
+    </div>
+  </aside>
+)}
+
+<style>
+  .aff-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.35rem 1.5rem;
+    margin: 1.75rem 0;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--amber);
+    border-radius: var(--radius-md);
+  }
+
+  .aff-content {
+    flex: 1 1 320px;
+  }
+
+  .aff-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.55rem;
+    color: var(--navy-dark);
+  }
+
+  .aff-box h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+  }
+
+  .aff-box p {
+    margin: 0 0 0.45rem;
+    font-size: 0.92rem;
+    color: var(--ink);
+  }
+
+  .aff-disclosure {
+    font-size: 0.78rem !important;
+    color: var(--ink-muted) !important;
+    margin-bottom: 0 !important;
+  }
+
+  .aff-action {
+    flex-shrink: 0;
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page Not Found (404)" description="That page could not be found on BalticTourism." noindex={true}>
+  <section class="nf-wrap">
+    <div class="container nf-inner">
+      <span class="eyebrow-box">404 Error</span>
+      <h1 class="display-title">Route Not Found</h1>
+      <p>
+        That URL does not exist — or the guide is still an unpublished draft. Draft guides stay hidden from the live site until verified and published.
+      </p>
+      <div class="nf-actions">
+        <a href="/" class="btn btn-primary">Back to Home</a>
+        <a href="/search/" class="btn btn-outline">Search Guides</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf-wrap {
+    padding: 5rem 0;
+    background: var(--paper);
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+  }
+  .nf-inner {
+    max-width: 620px;
+  }
+  .nf-inner h1 {
+    font-size: clamp(3rem, 7vw, 5rem);
+    color: var(--navy-dark);
+    margin: 0.75rem 0;
+  }
+  .nf-inner p {
+    font-size: 1.05rem;
+    color: var(--ink-muted);
+    margin: 0 0 1.75rem;
+  }
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

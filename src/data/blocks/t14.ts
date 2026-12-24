@@ -1,0 +1,102 @@
+import type { GuideBlockData } from './types';
+
+export const T14_DATA: GuideBlockData = {
+  map: {
+    mode: 'pins',
+    center: [54.9, 24.45],
+    zoom: 7,
+    caption: 'Strongest day trips (and overnight coastal extensions) from Vilnius: Trakai Lake Castle, Kaunas, Kernavė, and the distant Curonian Spit.',
+    points: [
+      { name: 'Vilnius Rail / Bus Station', lat: 54.6704, lng: 25.2846, order: 1, description: 'Main departure point for Trakai & Kaunas.' },
+      { name: 'Trakai Island Castle', lat: 54.6522, lng: 24.9333, order: 2, description: '€14 sum / €12 win; 32–35 min train (€2–€3).' },
+      { name: 'Kaunas (Old Town / Center)', lat: 54.8985, lng: 23.9036, order: 3, description: '~1 hr train (€4–€6); interwar modernism.' },
+      { name: 'Kernavė Archaeological Site', lat: 54.8833, lng: 24.85, order: 4, description: 'UNESCO river-hill mounds northwest of Vilnius.' },
+      { name: 'Curonian Spit (Nida)', lat: 55.3086, lng: 21.0053, order: 5, description: 'Better as a 1–2 night coastal stay than a day trip.' },
+    ],
+  },
+  priceTable: {
+    title: 'Vilnius Day Trip Costs & Transit Benchmarks (2026)',
+    caption: 'Checked 2026-12-22 across official tourism, rail, and ferry sources.',
+    rows: [
+      {
+        item: 'Trakai Island Castle (Apr–Sep / Oct–Mar)',
+        priceEur: '€14.00 / €12.00',
+        notes: 'Students/seniors €7/€6; train €2–€3 one-way (32–35 min)',
+        sourceLabel: 'Trakai Visit',
+        sourceUrl: 'https://www.trakai-visit.lt/en/discover-trakai/attractions/trakai-island-castle-2',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Vilnius–Kaunas train (one-way)',
+        priceEur: '€4.00–€6.00',
+        notes: 'Direct ~59 min to 1h 15m via LTG Link',
+        sourceLabel: 'LTG Link',
+        sourceUrl: 'https://ltglink.lt/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Smiltynė ferry round-trip (foot / car)',
+        priceEur: '€1.70 / €23.20',
+        notes: 'Car ticket includes driver & passengers; bikes free on foot ferry',
+        sourceLabel: 'Keltas.lt',
+        sourceUrl: 'https://www.keltas.lt/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Nagliai Reserve Trail (Curonian Spit)',
+        priceEur: '€5.00 adult',
+        notes: 'Student/senior €2.00; card only; open Apr 17–Oct 18, 2026',
+        sourceLabel: 'Visit Neringa',
+        sourceUrl: 'https://www.visitneringa.com/en/see-do/educational-trails/cognitive-trail-in-nagliai-nature-reserve/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Vilnius transit to station (JUDU 30/60 min)',
+        priceEur: '€1.00 / €1.25',
+        notes: 'Contactless onboard or JUDU card',
+        sourceLabel: 'JUDU Vilnius',
+        sourceUrl: 'https://www.judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+    ],
+  },
+  comparisonTable: {
+    title: 'Choosing Your Best Day Trip From Vilnius',
+    caption: 'Compare scenery, logistics, and whether a destination deserves an overnight instead.',
+    rows: [
+      {
+        option: 'Trakai Island Castle',
+        highlights: ['Red-brick lake castle', '32–35 min rail (€2–€3)', 'Easy half-day'],
+        cost: '€16–€20 total w/ round-trip train',
+        bestFor: 'First-time visitors, families, classic postcard views',
+        skipIf: 'You only want big-city cafes and galleries',
+      },
+      {
+        option: 'Kaunas',
+        highlights: ['Interwar modernism', 'River confluence park', '~1 hr rail (€4–€6)'],
+        cost: '€8–€12 round-trip train + sights',
+        bestFor: 'Architecture fans, urban pace, rainy-day options',
+        skipIf: 'You want medieval castles or wooded nature trails',
+      },
+      {
+        option: 'Kernavė',
+        highlights: ['UNESCO hill forts', 'Wide Neris valley views', 'Low-crowd vibe'],
+        cost: 'Low (outdoor site + regional bus)',
+        bestFor: 'Calm scenic walks & archaeology fans',
+        skipIf: 'You rely on frequent late-evening bus departures',
+      },
+      {
+        option: 'Curonian Spit (overnight)',
+        highlights: ['Baltic Sea dunes', 'Nagliai €5 trail', 'Wooden fishing villages'],
+        cost: 'Ferry €1.70/€23.20 + Neringa toll €10/€50',
+        bestFor: '1 to 2 night coastal extension from Vilnius',
+        skipIf: 'Trying to squeeze it into a single day round-trip from Vilnius',
+      },
+    ],
+  },
+};

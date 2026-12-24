@@ -1,0 +1,44 @@
+---
+interface Props {
+  title?: string;
+  points: string[];
+}
+
+const { title = 'Skip this if…', points } = Astro.props;
+---
+
+{points.length > 0 && (
+  <aside class="skip-box" aria-label={title}>
+    <span class="eyebrow-box">{title}</span>
+    <ul>
+      {points.map((pt) => (
+        <li>{pt}</li>
+      ))}
+    </ul>
+  </aside>
+)}
+
+<style>
+  .skip-box {
+    background: var(--amber-soft);
+    border: 1px solid #e6c675;
+    border-left: 4px solid var(--amber-deep);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+    margin: 1.85rem 0;
+    color: var(--navy-dark);
+  }
+
+  .skip-box ul {
+    margin: 0.75rem 0 0;
+    padding-left: 1.2rem;
+  }
+
+  .skip-box li {
+    margin-bottom: 0.45rem;
+  }
+
+  .skip-box li:last-child {
+    margin-bottom: 0;
+  }
+</style>

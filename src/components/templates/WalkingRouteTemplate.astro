@@ -1,0 +1,31 @@
+---
+import GuideShell from './GuideShell.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import TourBox from '@/components/blocks/TourBox.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const cityKey = guide.data.cityArea.toLowerCase();
+const tourKey = ['tallinn', 'riga', 'vilnius'].includes(cityKey) ? `tour-${cityKey}` : 'tour-default';
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.map && <RouteMap config={{ ...data.map, mode: 'route' }} title="Self-Guided Walking Route Map" />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <TourBox offerKey={tourKey} />
+  </Fragment>
+</GuideShell>

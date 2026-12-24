@@ -1,0 +1,178 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuickFacts from '@/components/blocks/QuickFacts.astro';
+import PriceTable from '@/components/blocks/PriceTable.astro';
+import AreaComparisonTable from '@/components/blocks/AreaComparisonTable.astro';
+import ComparisonTable from '@/components/blocks/ComparisonTable.astro';
+import TransportTable from '@/components/blocks/TransportTable.astro';
+import TrailTable from '@/components/blocks/TrailTable.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import BudgetCalculator from '@/components/blocks/BudgetCalculator.astro';
+import HotelBox from '@/components/blocks/HotelBox.astro';
+import TourBox from '@/components/blocks/TourBox.astro';
+import TransferBox from '@/components/blocks/TransferBox.astro';
+import CarRentalBox from '@/components/blocks/CarRentalBox.astro';
+import InsuranceEsimBox from '@/components/blocks/InsuranceEsimBox.astro';
+import SkipThisIf from '@/components/blocks/SkipThisIf.astro';
+import InfoAccordion from '@/components/blocks/InfoAccordion.astro';
+import { DUMMY_BLOCK_DATA } from '@/data/blocks/dummy';
+import { getCollection } from 'astro:content';
+import { getVisibleGuides, isDraftPreviewEnabled } from '@/lib/links';
+import { pageTypes } from '@/content/config';
+
+const allGuides = await getCollection('guides');
+const visible = getVisibleGuides(allGuides);
+const isDev = isDraftPreviewEnabled();
+
+const sampleTemplates = pageTypes
+  .map((pt) => {
+    const found = visible.find((g) => g.data.pageType === pt);
+    return found ? { pageType: pt, id: found.data.id, title: found.data.title, url: found.data.url, isDraft: found.data.status !== 'published' } : null;
+  })
+  .filter((x): x is NonNullable<typeof x> => x !== null);
+---
+
+<BaseLayout
+  title="Design System & Reusable Blocks Demo"
+  description="Interactive showcase of all BalticTourism blocks, tables, maps, calculator, affiliate boxes, and page templates."
+  canonicalPath="/design-system/"
+  noindex={true}
+>
+  <section class="ds-head">
+    <div class="container">
+      <span class="eyebrow-box">Gate 1 Review Showcase</span>
+      <h1>Design System, Blocks &amp; 15 Templates</h1>
+      <p>
+        Every dataset on this page is clearly labeled <strong>DUMMY PREVIEW DATA</strong>. Live guide pages exclude drafts automatically during <code>npm run build</code>.
+      </p>
+      <div class="swatch-row">
+        <div class="swatch" style="background: #0c2238; color: #fff;">Deep Sea Navy<br />#0c2238</div>
+        <div class="swatch" style="background: #1e4235; color: #fff;">Pine Green<br />#1e4235</div>
+        <div class="swatch" style="background: #f0b429; color: #071524;">Amber Accent<br />#f0b429</div>
+        <div class="swatch" style="background: #f6f6f2; color: #071524; border: 1px solid #d7dad4;">Warm Paper<br />#f6f6f2</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container ds-body">
+    <h2>All 15 Page-Type Templates</h2>
+    {isDev ? (
+      <div class="tpl-grid">
+        {sampleTemplates.map((t) => (
+          <a href={t.url} class="tpl-card">
+            <span class="eyebrow-tag">{t.id} • {t.pageType}</span>
+            <strong>{t.title}</strong>
+            <span class="badge badge-draft">Draft Preview</span>
+          </a>
+        ))}
+      </div>
+    ) : (
+      <p>Template preview links are shown in <code>npm run dev</code> mode only so production builds never link to unpublished drafts.</p>
+    )}
+
+    <h2>1. Quick Facts</h2>
+    <QuickFacts items={DUMMY_BLOCK_DATA.quickFacts!} dateChecked={DUMMY_BLOCK_DATA.quickFactsChecked} />
+
+    <h2>2. Price Table (dated with source link)</h2>
+    <PriceTable {...DUMMY_BLOCK_DATA.priceTable!} />
+
+    <h2>3. Area Comparison Table</h2>
+    <AreaComparisonTable {...DUMMY_BLOCK_DATA.areaTable!} />
+
+    <h2>4. General Comparison Table</h2>
+    <ComparisonTable {...DUMMY_BLOCK_DATA.comparisonTable!} />
+
+    <h2>5. Transport Table (km + mi + EUR)</h2>
+    <TransportTable {...DUMMY_BLOCK_DATA.transportTable!} />
+
+    <h2>6. Trail Table (km + mi)</h2>
+    <TrailTable {...DUMMY_BLOCK_DATA.trailTable!} />
+
+    <h2>7. Route Map (Leaflet + OpenStreetMap)</h2>
+    <RouteMap config={DUMMY_BLOCK_DATA.map!} title="Tallinn → Riga → Vilnius (Dummy Route)" />
+
+    <h2>8. Interactive Budget Calculator (EUR)</h2>
+    <BudgetCalculator />
+
+    <h2>9. Skip This If Callout</h2>
+    <SkipThisIf points={['[DUMMY] You dislike walking on uneven cobblestones in historic centers.', '[DUMMY] You only have 24 hours and prefer fewer transfers.']} />
+
+    <h2>10. Affiliate Boxes (Hidden on Live Pages Until URLs Added)</h2>
+    <HotelBox offerKey="hotel-tallinn" previewIfEmpty={true} />
+    <TourBox offerKey="tour-tallinn" previewIfEmpty={true} />
+    <TransferBox offerKey="transfer-tallinn-airport" previewIfEmpty={true} />
+    <CarRentalBox offerKey="car-default" previewIfEmpty={true} />
+    <InsuranceEsimBox offerKey="esim-default" previewIfEmpty={true} />
+
+    <h2>11. Accordion Travel Info Block</h2>
+    <InfoAccordion title={DUMMY_BLOCK_DATA.accordion!.title} items={DUMMY_BLOCK_DATA.accordion!.items} />
+  </div>
+</BaseLayout>
+
+<style>
+  .ds-head {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .ds-head h1 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin: 0.65rem 0;
+  }
+  .ds-head p {
+    max-width: 65ch;
+    color: var(--ink-muted);
+    margin: 0 0 1.5rem;
+  }
+  .swatch-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+  }
+  .swatch {
+    padding: 1.15rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .ds-body {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+  @media (min-width: 768px) {
+    .ds-body {
+      padding: 2.5rem 2rem 3rem;
+    }
+  }
+  .ds-body h2 {
+    margin: 2.5rem 0 0.75rem;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--navy-dark);
+    border-top: 1px solid var(--border);
+    padding-top: 1.25rem;
+  }
+  .tpl-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+  .tpl-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 1rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    color: var(--navy-dark);
+  }
+  .tpl-card:hover {
+    border-color: var(--navy);
+  }
+</style>

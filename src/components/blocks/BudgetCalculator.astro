@@ -1,0 +1,279 @@
+---
+interface Props {
+  title?: string;
+  defaultCountry?: 'all' | 'estonia' | 'latvia' | 'lithuania';
+}
+
+const { title = 'Baltic Trip Budget Calculator (EUR)', defaultCountry = 'all' } = Astro.props;
+const calcId = `calc-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="budget-calc" id={calcId} data-budget-calc aria-label={title}>
+  <div class="calc-head">
+    <div>
+      <span class="eyebrow-box">Interactive Estimator</span>
+      <h3>{title}</h3>
+      <p class="calc-sub">
+        Indicative planning estimates only. Verify exact hotel, transport, and ticket prices on official operator sites before booking.
+      </p>
+    </div>
+    <span class="badge badge-unverified">Indicative estimates</span>
+  </div>
+
+  <div class="calc-grid">
+    <div class="calc-controls">
+      <label class="calc-field">
+        <span>Destination scope</span>
+        <select data-calc-country>
+          <option value="all" selected={defaultCountry === 'all'}>All three Baltics (average)</option>
+          <option value="estonia" selected={defaultCountry === 'estonia'}>Estonia</option>
+          <option value="latvia" selected={defaultCountry === 'latvia'}>Latvia</option>
+          <option value="lithuania" selected={defaultCountry === 'lithuania'}>Lithuania</option>
+        </select>
+      </label>
+
+      <label class="calc-field">
+        <span>Trip length: <strong data-calc-days-val>7</strong> days</span>
+        <input type="range" min="1" max="21" value="7" data-calc-days />
+      </label>
+
+      <label class="calc-field">
+        <span>Travelers</span>
+        <input type="number" min="1" max="8" value="2" data-calc-travelers />
+      </label>
+
+      <label class="calc-field">
+        <span>Travel style</span>
+        <select data-calc-tier>
+          <option value="low">Budget (hostel / simple meals)</option>
+          <option value="mid" selected>Mid-range (3-star hotel / mix of dining)</option>
+          <option value="high">Comfortable (boutique hotel / sit-down dinners)</option>
+        </select>
+      </label>
+
+      <label class="calc-field">
+        <span>Between cities</span>
+        <select data-calc-transport>
+          <option value="bus" selected>Public bus / train</option>
+          <option value="car">Rental car (split per group)</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="calc-output" aria-live="polite">
+      <div class="calc-total-label">Estimated Total (EUR)</div>
+      <div class="calc-total" data-calc-total>€0</div>
+      <div class="calc-per-person" data-calc-per-day>€0 per person / day</div>
+
+      <dl class="calc-breakdown">
+        <div>
+          <dt>Accommodation</dt>
+          <dd data-calc-stay>€0</dd>
+        </div>
+        <div>
+          <dt>Food &amp; coffee</dt>
+          <dd data-calc-food>€0</dd>
+        </div>
+        <div>
+          <dt>Local sights &amp; transit</dt>
+          <dd data-calc-sights>€0</dd>
+        </div>
+        <div>
+          <dt>Intercity transport</dt>
+          <dd data-calc-intercity>€0</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .budget-calc {
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--navy);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .calc-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    color: var(--navy-dark);
+  }
+
+  .calc-head h3 {
+    margin: 0.5rem 0 0.25rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+  }
+
+  .calc-sub {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .calc-grid {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .calc-controls {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--navy-dark);
+  }
+
+  .calc-field select,
+  .calc-field input[type='number'] {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .calc-field input[type='range'] {
+    accent-color: var(--pine);
+  }
+
+  .calc-output {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .calc-total-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .calc-total {
+    font-family: var(--font-display);
+    font-size: 3.1rem;
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 0.25rem 0;
+  }
+
+  .calc-per-person {
+    font-size: 0.88rem;
+    color: var(--ink-on-dark-muted);
+    margin-bottom: 1.25rem;
+  }
+
+  .calc-breakdown {
+    margin: 0;
+    border-top: 1px solid var(--border-dark);
+    padding-top: 1rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+  }
+
+  .calc-breakdown div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .calc-breakdown dt {
+    color: var(--ink-on-dark-muted);
+  }
+
+  .calc-breakdown dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const RATES = {
+    // Dummy baseline daily rates in EUR (room cost shared per 2 travelers)
+    estonia: { low: [38, 22, 16], mid: [105, 42, 28], high: [185, 72, 42] },
+    latvia: { low: [32, 18, 14], mid: [90, 36, 24], high: [160, 62, 36] },
+    lithuania: { low: [30, 17, 13], mid: [85, 34, 22], high: [155, 58, 34] },
+    all: { low: [33, 19, 14], mid: [93, 37, 25], high: [167, 64, 37] },
+  } as const;
+
+  const fmt = (n: number) => `€${Math.round(n).toLocaleString('en-US')}`;
+
+  document.querySelectorAll<HTMLElement>('[data-budget-calc]').forEach((root) => {
+    const countryEl = root.querySelector<HTMLSelectElement>('[data-calc-country]')!;
+    const daysEl = root.querySelector<HTMLInputElement>('[data-calc-days]')!;
+    const daysVal = root.querySelector<HTMLElement>('[data-calc-days-val]')!;
+    const travelersEl = root.querySelector<HTMLInputElement>('[data-calc-travelers]')!;
+    const tierEl = root.querySelector<HTMLSelectElement>('[data-calc-tier]')!;
+    const transportEl = root.querySelector<HTMLSelectElement>('[data-calc-transport]')!;
+
+    const totalEl = root.querySelector<HTMLElement>('[data-calc-total]')!;
+    const perDayEl = root.querySelector<HTMLElement>('[data-calc-per-day]')!;
+    const stayEl = root.querySelector<HTMLElement>('[data-calc-stay]')!;
+    const foodEl = root.querySelector<HTMLElement>('[data-calc-food]')!;
+    const sightsEl = root.querySelector<HTMLElement>('[data-calc-sights]')!;
+    const intercityEl = root.querySelector<HTMLElement>('[data-calc-intercity]')!;
+
+    const recalc = () => {
+      const country = countryEl.value as keyof typeof RATES;
+      const days = Math.max(1, Number(daysEl.value) || 1);
+      const travelers = Math.max(1, Math.min(8, Number(travelersEl.value) || 1));
+      const tier = tierEl.value as 'low' | 'mid' | 'high';
+      const transport = transportEl.value;
+
+      daysVal.textContent = String(days);
+      const [roomNight, foodDay, sightsDay] = RATES[country][tier];
+      const roomsNeeded = tier === 'low' ? travelers : Math.ceil(travelers / 2);
+      const nights = Math.max(1, days);
+
+      const stay = roomsNeeded * roomNight * nights;
+      const food = travelers * foodDay * days;
+      const sights = travelers * sightsDay * days;
+      const intercity = transport === 'car' ? days * 52 : Math.floor(days / 3) * 22 * travelers;
+      const total = stay + food + sights + intercity;
+
+      totalEl.textContent = fmt(total);
+      perDayEl.textContent = `${fmt(total / travelers / days)} per person / day`;
+      stayEl.textContent = fmt(stay);
+      foodEl.textContent = fmt(food);
+      sightsEl.textContent = fmt(sights);
+      intercityEl.textContent = fmt(intercity);
+    };
+
+    [countryEl, daysEl, travelersEl, tierEl, transportEl].forEach((el) =>
+      el.addEventListener('input', recalc)
+    );
+    recalc();
+  });
+</script>

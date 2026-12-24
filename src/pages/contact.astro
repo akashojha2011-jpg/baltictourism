@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/blocks/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+
+const crumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'Contact', url: '/contact/', isCurrent: true },
+];
+---
+
+<BaseLayout
+  title="Contact & Corrections"
+  description="Report an outdated price, timetable change, or broken link on BalticTourism."
+  canonicalPath="/contact/"
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow-box">Get in Touch</span>
+      <h1>Contact &amp; Corrections</h1>
+      <p class="lead">
+        Spotted a changed bus fare, seasonal museum closure, or broken link? Send the page URL and the official source link so we can re-check and update the date stamp.
+      </p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="prose">
+      <h2>Email</h2>
+      <p>
+        For corrections, broken links, or updated official sources, write to:<br />
+        <a href={`mailto:${SITE.contactEmail}`}><strong>{SITE.contactEmail}</strong></a>
+      </p>
+
+      <h2>What to include in a correction</h2>
+      <ul>
+        <li>The BalticTourism page URL (for example, <code>/estonia/tallinn/airport-to-city/</code>).</li>
+        <li>The specific price, opening hour, route, or rule that changed.</li>
+        <li>A link to the official operator, museum, or government page confirming the update.</li>
+      </ul>
+
+      <h2>Note on trip bookings</h2>
+      <p>
+        {SITE.disclaimerShort} We do not sell tickets, process bookings, or provide personalized emergency travel assistance. Contact the operator directly regarding refunds or timetable disruptions.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .page-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin: 0.65rem 0;
+  }
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    max-width: 65ch;
+    margin: 0;
+  }
+  .page-body {
+    padding: 2.75rem 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .page-body {
+      padding: 2.75rem 2rem;
+    }
+  }
+</style>

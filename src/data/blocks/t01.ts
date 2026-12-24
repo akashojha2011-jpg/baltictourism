@@ -1,0 +1,78 @@
+import type { GuideBlockData } from './types';
+
+export const T01_DATA: GuideBlockData = {
+  map: {
+    mode: 'pins',
+    center: [54.683, 25.285],
+    zoom: 14,
+    caption: 'Core first-time Vilnius sights from Gate of Dawn through Old Town and Užupis up to Cathedral Square and Gediminas Castle Hill.',
+    points: [
+      { name: 'Gediminas Castle Tower', lat: 54.6868, lng: 25.2907, order: 1, description: '€8.00 adult; daily 10:00–20:00; free lift in Old Arsenal courtyard.' },
+      { name: 'Palace of the Grand Dukes', lat: 54.6862, lng: 25.289, order: 2, description: '€16.00 full Routes I–IV; closed Mondays Sep–May.' },
+      { name: 'Vilnius Cathedral Square', lat: 54.6858, lng: 25.2877, order: 3, description: 'Free outdoor anchor & Bell Tower area.' },
+      { name: 'Užupis Bridge & District', lat: 54.6806, lng: 25.2926, order: 4, description: 'Free riverside arts neighborhood across Vilnia.' },
+      { name: 'Gate of Dawn (Aušros Vartai)', lat: 54.6744, lng: 25.2895, order: 5, description: 'Historic southern city gate; classic walk start.' },
+      { name: 'Museum of Occupations (KGB Museum)', lat: 54.6884, lng: 25.271, order: 6, description: '€6.00 adult; Wed–Sun; closed Mon & Tue.' },
+    ],
+  },
+  priceTable: {
+    title: 'Vilnius Top Sights & Transit Costs (2026)',
+    caption: 'Checked 2026-12-22 against official museum and transit portals.',
+    rows: [
+      {
+        item: 'Palace of the Grand Dukes (Routes I–IV)',
+        priceEur: '€16.00',
+        notes: 'Individual routes €4–€8; audio guide €1.00; free last Sunday of month',
+        sourceLabel: 'Valdovų rūmai',
+        sourceUrl: 'https://www.valdovurumai.lt/en/tickets/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Gediminas Castle Tower',
+        priceEur: '€8.00',
+        notes: 'Concession €4.00; daily 10:00–20:00; free last Sunday of month',
+        sourceLabel: 'National Museum (LNM)',
+        sourceUrl: 'https://www.lnm.lt/en/museums/gediminas-castle-tower/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'LNM Historical Triangle combo',
+        priceEur: '€15.00',
+        notes: 'Castellan’s House + Old Arsenal + Gediminas Castle Tower',
+        sourceLabel: 'National Museum (LNM)',
+        sourceUrl: 'https://www.lnm.lt/en/museums/gediminas-castle-tower/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'Museum of Occupations (KGB Museum)',
+        priceEur: '€6.00',
+        notes: 'Reduced €3.00; Wed–Sat 10:00–18:00, Sun 10:00–17:00; closed Mon–Tue',
+        sourceLabel: 'OLKM / Go Vilnius',
+        sourceUrl: 'https://www.govilnius.lt/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'MO Museum (modern art)',
+        priceEur: '€11.00',
+        notes: 'Reduced €6.00, family €22.00; Wed–Mon 10:00–20:00; closed Tue',
+        sourceLabel: 'MO Museum / Go Vilnius',
+        sourceUrl: 'https://www.govilnius.lt/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+      {
+        item: 'JUDU city bus / trolleybus (30 / 60 min)',
+        priceEur: '€1.00 / €1.25',
+        notes: '1-day €7.50, 3-day €13.50; contactless onboard or app',
+        sourceLabel: 'JUDU Vilnius',
+        sourceUrl: 'https://www.judu.lt/en/for-public-transport-passengers/ticket-types-and-prices/',
+        dateChecked: '2026-12-22',
+        verified: true,
+      },
+    ],
+  },
+};

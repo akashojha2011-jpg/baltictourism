@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/blocks/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+
+const crumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'About', url: '/about/', isCurrent: true },
+];
+---
+
+<BaseLayout
+  title="About BalticTourism"
+  description="BalticTourism is an independent travel planning guide for Estonia, Latvia, and Lithuania — not an official tourist board."
+  canonicalPath="/about/"
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow-box">Independent Guide</span>
+      <h1>About BalticTourism</h1>
+      <p class="lead">{SITE.disclaimerLong}</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="prose">
+      <h2>Not an official tourist board</h2>
+      <p>
+        BalticTourism is independently published to help first-time visitors from Europe and North America plan realistic 4-to-14-day trips across Estonia, Latvia, and Lithuania. We are <strong>not</strong> affiliated with Visit Estonia, Latvia Travel, Lithuania Travel, or any municipal tourism office.
+      </p>
+
+      <h2>How every guide is researched</h2>
+      <p>
+        We say <strong>researched</strong> rather than inventing personal travel stories or fake reviews. Whenever a page lists prices, timetables, museum opening hours, ferry crossings, or border rules, we check official operator or government pages and record the source link and date checked. Where prices fluctuate dynamically (such as hotels, dining, or coach tiers), we give indicative 2026 euro ranges and link straight to the live booking tool.
+      </p>
+
+      <h2>Editorial standards</h2>
+      <ul>
+        <li><strong>Honest trade-offs:</strong> Guides include practical “skip this if” guidance so you can cut stops that do not match your trip length or interests.</li>
+        <li><strong>Clear units:</strong> American English, all costs in euros (€), and distances in kilometers with miles in brackets.</li>
+        <li><strong>Evergreen URLs:</strong> No years in page URLs; dated price and timetable checks live inside tables and source notes.</li>
+        <li><strong>Photo credits:</strong> Images come from Unsplash and Pexels only, picked manually and credited with photographer and profile links.</li>
+      </ul>
+
+      <h2>How the site is funded</h2>
+      <p>
+        Some guides may contain affiliate links for accommodation, tours, transfers, car rentals, ferries, eSIMs, or travel insurance. Every affiliate link is marked <code>rel="sponsored nofollow"</code> and hidden until a real partner link is configured. Read our full <a href="/affiliate-disclosure/">Affiliate Disclosure</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .page-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--navy-dark);
+    margin: 0.65rem 0;
+  }
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    max-width: 66ch;
+    margin: 0;
+  }
+  .page-body {
+    padding: 2.75rem 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .page-body {
+      padding: 2.75rem 2rem;
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/blocks/Breadcrumbs.astro';
+
+const crumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'Privacy Policy', url: '/privacy/', isCurrent: true },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How BalticTourism handles privacy, static site search, OpenStreetMap map tiles, and external partner links."
+  canonicalPath="/privacy/"
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow-box">Privacy</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        BalticTourism is a static travel guide with no user accounts, no database, and no first-party advertising trackers.
+      </p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="prose">
+      <h2>Information we collect</h2>
+      <p>
+        This static website does not require sign-up and does not store personal profiles, comments, or payment details. Search runs directly inside your browser against a static JSON index.
+      </p>
+
+      <h2>External services loaded on pages</h2>
+      <ul>
+        <li><strong>Google Fonts:</strong> Browser requests may fetch display and body typography from Google Fonts unless self-hosted before launch.</li>
+        <li><strong>OpenStreetMap tiles:</strong> Pages with interactive maps load map tiles directly from OpenStreetMap tile servers, which receive standard HTTP request information (such as IP address and user agent).</li>
+        <li><strong>Photos (Unsplash &amp; Pexels):</strong> Approved photographs are served using official Unsplash or Pexels URLs with photographer attribution.</li>
+      </ul>
+
+      <h2>Affiliate &amp; external links</h2>
+      <p>
+        Clicking an external link — including affiliate links marked <code>rel="sponsored nofollow"</code> — takes you to a third-party website governed by that site’s own privacy policy.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .page-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin: 0.65rem 0;
+  }
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    max-width: 65ch;
+    margin: 0;
+  }
+  .page-body {
+    padding: 2.75rem 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .page-body {
+      padding: 2.75rem 2rem;
+    }
+  }
+</style>

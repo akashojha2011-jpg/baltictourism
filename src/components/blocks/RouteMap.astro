@@ -1,0 +1,234 @@
+---
+import type { MapConfig } from '@/data/blocks/types';
+import 'leaflet/dist/leaflet.css';
+
+interface Props {
+  config: MapConfig;
+  title?: string;
+  showHeader?: boolean;
+  showLegend?: boolean;
+}
+
+const {
+  config,
+  title = config.mode === 'route' ? 'Route Map' : 'Area Map',
+  showHeader = true,
+  showLegend = true,
+} = Astro.props;
+const mapId = `baltic-map-${Math.random().toString(36).slice(2, 9)}`;
+const payload = JSON.stringify(config);
+---
+
+<section class="map-block" aria-label={title}>
+  {showHeader && (
+    <div class="map-head">
+      <div>
+        <span class="eyebrow-tag" style="color: var(--navy-dark); font-weight: 600;">{title}</span>
+        {config.caption && <p class="map-caption">{config.caption}</p>}
+      </div>
+      <span class="eyebrow-tag">OpenStreetMap</span>
+    </div>
+  )}
+
+  <div
+    id={mapId}
+    class="leaflet-canvas"
+    data-baltic-map={payload}
+    role="application"
+    aria-label={`${title} showing ${config.points.map((p) => p.name).join(', ')}`}
+  >
+    <noscript>
+      <p style="padding:1rem;">Enable JavaScript to view the interactive map. Key stops: {config.points.map((p) => p.name).join(' → ')}.</p>
+    </noscript>
+  </div>
+
+  {showLegend && (
+    <div class="map-legend">
+      <ol class:list={['legend-list', config.mode === 'pins' && 'is-pins']}>
+        {config.points.map((pt, i) => (
+          <li>
+            <span class="legend-num">{pt.order ?? i + 1}</span>
+            <span>
+              <strong>{pt.name}</strong>
+              {pt.description && <span class="legend-desc"> &middot; {pt.description}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <p class="map-attribution">
+        Map tiles &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer">OpenStreetMap</a> contributors.
+      </p>
+    </div>
+  )}
+</section>
+
+<style>
+  .map-block {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--white);
+    margin: 1.85rem 0;
+  }
+
+  .map-head {
+    padding: 1rem 1.25rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--navy-dark);
+  }
+
+  .map-caption {
+    margin: 0.45rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .leaflet-canvas {
+    height: 360px;
+    width: 100%;
+    background: #e6ecef;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 768px) {
+    .leaflet-canvas {
+      height: 410px;
+    }
+  }
+
+  .map-legend {
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  .legend-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.6rem 1.25rem;
+    font-size: 0.88rem;
+  }
+
+  .legend-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+  }
+
+  .legend-num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.1rem;
+  }
+
+  .legend-desc {
+    color: var(--ink-muted);
+  }
+
+  .map-attribution {
+    margin: 0.85rem 0 0;
+    font-size: 0.76rem;
+    color: var(--ink-muted);
+  }
+
+  :global(.leaflet-container) {
+    background: #dbe6ed;
+  }
+
+  :global(.leaflet-tile-pane) {
+    filter: saturate(0.45) contrast(0.95) brightness(1.03);
+  }
+
+  :global(.bt-marker) {
+    background: var(--navy);
+    color: var(--white);
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    width: 28px !important;
+    height: 28px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-sans);
+    font-size: 0.74rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0, 42, 58, 0.3);
+  }
+</style>
+
+<script>
+  import L from 'leaflet';
+
+  function initMaps() {
+    const els = document.querySelectorAll<HTMLElement>('[data-baltic-map]');
+    els.forEach((el) => {
+      if (el.dataset.initialized === 'true') return;
+      el.dataset.initialized = 'true';
+      const raw = el.dataset.balticMap;
+      if (!raw) return;
+
+      const cfg = JSON.parse(raw) as {
+        mode: 'pins' | 'route';
+        center: [number, number];
+        zoom: number;
+        points: Array<{ name: string; lat: number; lng: number; description?: string; order?: number }>;
+      };
+
+      const map = L.map(el, { scrollWheelZoom: false }).setView(cfg.center, cfg.zoom);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 18,
+        attribution: '&copy; OpenStreetMap contributors',
+      }).addTo(map);
+
+      const latLngs: Array<[number, number]> = [];
+      cfg.points.forEach((pt, idx) => {
+        const ll: [number, number] = [pt.lat, pt.lng];
+        latLngs.push(ll);
+        const icon = L.divIcon({
+          className: 'bt-marker',
+          html: String(pt.order ?? idx + 1),
+          iconSize: [28, 28],
+          iconAnchor: [14, 14],
+        });
+        const popup = `<strong>${pt.name}</strong>${pt.description ? `<br/><span>${pt.description}</span>` : ''}`;
+        L.marker(ll, { icon }).addTo(map).bindPopup(popup);
+      });
+
+      if (cfg.mode === 'route' && latLngs.length >= 2) {
+        L.polyline(latLngs, {
+          color: '#005a7a',
+          weight: 3.5,
+          opacity: 0.85,
+          dashArray: '7, 7',
+        }).addTo(map);
+      }
+
+      if (latLngs.length >= 2) {
+        map.fitBounds(L.latLngBounds(latLngs), { padding: [44, 44], maxZoom: 12 });
+      }
+    });
+  }
+
+  initMaps();
+  document.addEventListener('astro:page-load', initMaps);
+</script>

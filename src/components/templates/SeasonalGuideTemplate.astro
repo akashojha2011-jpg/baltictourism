@@ -1,0 +1,31 @@
+---
+import GuideShell from './GuideShell.astro';
+import QuickFacts from '@/components/blocks/QuickFacts.astro';
+import PriceTable from '@/components/blocks/PriceTable.astro';
+import HotelBox from '@/components/blocks/HotelBox.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.quickFacts && <QuickFacts title="Seasonal Snapshot" items={data.quickFacts} dateChecked={data.quickFactsChecked} />}
+    {data.priceTable && <PriceTable {...data.priceTable} title="Seasonal Costs & Rates (EUR)" />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <HotelBox offerKey="hotel-default" />
+  </Fragment>
+</GuideShell>

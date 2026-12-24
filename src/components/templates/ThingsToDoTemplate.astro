@@ -1,0 +1,35 @@
+---
+import GuideShell from './GuideShell.astro';
+import PriceTable from '@/components/blocks/PriceTable.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import TourBox from '@/components/blocks/TourBox.astro';
+import SkipThisIf from '@/components/blocks/SkipThisIf.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const cityKey = guide.data.cityArea.toLowerCase();
+const tourKey = ['tallinn', 'riga', 'vilnius'].includes(cityKey) ? `tour-${cityKey}` : 'tour-default';
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.priceTable && <PriceTable {...data.priceTable} title="Top Sights & Ticket Prices (EUR)" />}
+    {data.map && <RouteMap config={{ ...data.map, mode: 'pins' }} title="Sights Map" />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <SkipThisIf points={guide.data.skipThisIf} />
+    <TourBox offerKey={tourKey} />
+  </Fragment>
+</GuideShell>

@@ -1,0 +1,46 @@
+---
+import PillarTemplate from './PillarTemplate.astro';
+import CityGuideTemplate from './CityGuideTemplate.astro';
+import ThingsToDoTemplate from './ThingsToDoTemplate.astro';
+import WhereToStayTemplate from './WhereToStayTemplate.astro';
+import WalkingRouteTemplate from './WalkingRouteTemplate.astro';
+import ItineraryTemplate from './ItineraryTemplate.astro';
+import GettingThereTemplate from './GettingThereTemplate.astro';
+import NeighborhoodGuideTemplate from './NeighborhoodGuideTemplate.astro';
+import ListGuideTemplate from './ListGuideTemplate.astro';
+import IsItWorthItTemplate from './IsItWorthItTemplate.astro';
+import FoodGuideTemplate from './FoodGuideTemplate.astro';
+import NatureGuideTemplate from './NatureGuideTemplate.astro';
+import SeasonalGuideTemplate from './SeasonalGuideTemplate.astro';
+import PlanningGuideTemplate from './PlanningGuideTemplate.astro';
+import CostsTemplate from './CostsTemplate.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+  sectionGuides: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks, sectionGuides } = Astro.props;
+const pt = guide.data.pageType;
+const baseProps = { guide, breadcrumbs, parentLink, relatedLinks };
+---
+
+{pt === 'Pillar' && <PillarTemplate {...baseProps} sectionGuides={sectionGuides}><slot /></PillarTemplate>}
+{pt === 'City or island guide' && <CityGuideTemplate {...baseProps} sectionGuides={sectionGuides}><slot /></CityGuideTemplate>}
+{pt === 'Things to do' && <ThingsToDoTemplate {...baseProps}><slot /></ThingsToDoTemplate>}
+{pt === 'Where to stay' && <WhereToStayTemplate {...baseProps}><slot /></WhereToStayTemplate>}
+{pt === 'Walking route' && <WalkingRouteTemplate {...baseProps}><slot /></WalkingRouteTemplate>}
+{pt === 'Itinerary' && <ItineraryTemplate {...baseProps}><slot /></ItineraryTemplate>}
+{pt === 'Getting there' && <GettingThereTemplate {...baseProps}><slot /></GettingThereTemplate>}
+{pt === 'Neighborhood guide' && <NeighborhoodGuideTemplate {...baseProps}><slot /></NeighborhoodGuideTemplate>}
+{pt === 'List guide' && <ListGuideTemplate {...baseProps}><slot /></ListGuideTemplate>}
+{pt === 'Is it worth it' && <IsItWorthItTemplate {...baseProps}><slot /></IsItWorthItTemplate>}
+{pt === 'Food guide' && <FoodGuideTemplate {...baseProps}><slot /></FoodGuideTemplate>}
+{pt === 'Nature guide' && <NatureGuideTemplate {...baseProps}><slot /></NatureGuideTemplate>}
+{pt === 'Seasonal guide' && <SeasonalGuideTemplate {...baseProps}><slot /></SeasonalGuideTemplate>}
+{pt === 'Planning guide' && <PlanningGuideTemplate {...baseProps}><slot /></PlanningGuideTemplate>}
+{pt === 'Costs' && <CostsTemplate {...baseProps}><slot /></CostsTemplate>}

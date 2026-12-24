@@ -1,0 +1,76 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/blocks/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+
+const crumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'Affiliate Disclosure', url: '/affiliate-disclosure/', isCurrent: true },
+];
+---
+
+<BaseLayout
+  title="Affiliate Disclosure"
+  description="How BalticTourism uses optional affiliate links for hotels, tours, transfers, car rentals, ferries, eSIMs, and travel insurance."
+  canonicalPath="/affiliate-disclosure/"
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow-box">Transparency</span>
+      <h1>Affiliate Disclosure</h1>
+      <p class="lead">
+        BalticTourism is an independent guide. Some partner links may earn a commission at no extra cost to you.
+      </p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="prose">
+      <h2>How affiliate links work on this site</h2>
+      <p>
+        We may include partner links for accommodation, guided tours, airport transfers, rental cars, ferries, European eSIMs, and travel insurance. If you book through one of these links, the provider may pay BalticTourism a small referral commission. Your price stays the same.
+      </p>
+
+      <h2>How partner links are labeled</h2>
+      <ul>
+        <li>Every active affiliate link uses <code>rel="sponsored nofollow"</code>.</li>
+        <li>Affiliate boxes sit inside a labeled partner container with a short disclosure line.</li>
+        <li>Boxes with no configured partner link remain completely hidden.</li>
+      </ul>
+
+      <h2>Editorial independence</h2>
+      <p>
+        {SITE.disclaimerShort} Official public transport, free viewpoints, and direct operator websites are listed alongside optional paid partners so you can decide what fits your budget and trip style.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .page-head h1 {
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin: 0.65rem 0;
+  }
+  .lead {
+    font-size: 1.08rem;
+    color: var(--ink-muted);
+    max-width: 65ch;
+    margin: 0;
+  }
+  .page-body {
+    padding: 2.75rem 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .page-body {
+      padding: 2.75rem 2rem;
+    }
+  }
+</style>

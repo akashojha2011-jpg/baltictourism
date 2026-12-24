@@ -1,0 +1,34 @@
+---
+import GuideShell from './GuideShell.astro';
+import PriceTable from '@/components/blocks/PriceTable.astro';
+import BudgetCalculator from '@/components/blocks/BudgetCalculator.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const countryDefault =
+  guide.data.country === 'Estonia'
+    ? 'estonia'
+    : guide.data.country === 'Latvia'
+      ? 'latvia'
+      : guide.data.country === 'Lithuania'
+        ? 'lithuania'
+        : 'all';
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    <BudgetCalculator defaultCountry={countryDefault} />
+    {data.priceTable && <PriceTable {...data.priceTable} />}
+  </Fragment>
+
+  <slot />
+</GuideShell>

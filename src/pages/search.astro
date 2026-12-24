@@ -1,0 +1,225 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/blocks/Breadcrumbs.astro';
+
+const crumbs = [
+  { label: 'Home', url: '/' },
+  { label: 'Search', url: '/search/', isCurrent: true },
+];
+---
+
+<BaseLayout
+  title="Search Guides"
+  description="Search published BalticTourism guides for Estonia, Latvia, and Lithuania."
+  canonicalPath="/search/"
+>
+  <section class="page-head">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <span class="eyebrow-box">Site Search</span>
+      <h1>Search BalticTourism</h1>
+      <form id="search-form" class="search-bar" role="search">
+        <label for="search-input" class="sr-only">Search guides</label>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search Tallinn, Riga, Vilnius, ferries, airports, budget..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+      <p id="search-status" class="search-status" aria-live="polite">Loading guide index…</p>
+    </div>
+  </section>
+
+  <div class="container search-results-wrap">
+    <div id="search-results" class="results-grid"></div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 0;
+  }
+  .page-head h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: var(--navy-dark);
+    margin: 0.65rem 0 1rem;
+  }
+  .search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 720px;
+  }
+  .search-bar input {
+    flex: 1 1 260px;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--navy);
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    background: var(--white);
+  }
+  .search-status {
+    margin: 0.85rem 0 0;
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+    font-family: var(--font-mono);
+  }
+  .search-results-wrap {
+    padding: 2.5rem 1.25rem;
+    min-height: 35vh;
+  }
+  @media (min-width: 768px) {
+    .search-results-wrap {
+      padding: 2.5rem 2rem;
+    }
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+  }
+  :global(.sr-card) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    text-decoration: none;
+    color: var(--navy-dark);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  :global(.sr-card:hover) {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(13, 34, 56, 0.08);
+  }
+  :global(.sr-card-media) {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  :global(.sr-card-media img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  :global(.sr-card:hover .sr-card-media img) {
+    transform: scale(1.03);
+  }
+  :global(.sr-card-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.1rem 1.2rem 1.25rem;
+  }
+  :global(.sr-card-meta) {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  :global(.sr-card h2) {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  :global(.sr-card p) {
+    margin: 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+</style>
+
+<script>
+  interface IndexItem {
+    id: string;
+    title: string;
+    url: string;
+    country: string;
+    cityArea: string;
+    pageType: string;
+    keywords: string;
+    summary: string;
+    image?: { url: string; alt: string } | null;
+  }
+
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const form = document.getElementById('search-form') as HTMLFormElement;
+  const statusEl = document.getElementById('search-status')!;
+  const resultsEl = document.getElementById('search-results')!;
+
+  let indexData: IndexItem[] = [];
+
+  const escapeHtml = (s: string) =>
+    s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch] || ch));
+
+  const render = (qRaw: string) => {
+    const q = qRaw.trim().toLowerCase();
+    const matches = !q
+      ? indexData
+      : indexData.filter((item) =>
+          `${item.id} ${item.title} ${item.country} ${item.cityArea} ${item.pageType} ${item.keywords} ${item.summary}`
+            .toLowerCase()
+            .includes(q)
+        );
+
+    if (indexData.length === 0) {
+      statusEl.textContent = '0 guides indexed yet.';
+      resultsEl.innerHTML = '';
+      return;
+    }
+
+    statusEl.textContent = q
+      ? `${matches.length} result${matches.length === 1 ? '' : 's'} for "${qRaw.trim()}"`
+      : `Showing all ${indexData.length} published guide${indexData.length === 1 ? '' : 's'}.`;
+
+    resultsEl.innerHTML = matches
+      .map(
+        (m) => `
+      <a class="sr-card" href="${escapeHtml(m.url)}">
+        ${m.image ? `<div class="sr-card-media"><img src="${escapeHtml(m.image.url)}" alt="${escapeHtml(m.image.alt)}" loading="lazy" decoding="async" /></div>` : ''}
+        <div class="sr-card-body">
+          <div class="sr-card-meta">
+            <span>${escapeHtml(m.pageType)} · ${escapeHtml(m.cityArea || m.country)}</span>
+          </div>
+          <h2>${escapeHtml(m.title)}</h2>
+          <p>${escapeHtml(m.summary || '')}</p>
+        </div>
+      </a>`
+      )
+      .join('');
+  };
+
+  fetch('/search-index.json')
+    .then((r) => r.json())
+    .then((data: IndexItem[]) => {
+      indexData = data;
+      const params = new URLSearchParams(window.location.search);
+      const q = params.get('q') || '';
+      input.value = q;
+      render(q);
+    })
+    .catch(() => {
+      statusEl.textContent = 'Could not load search index.';
+    });
+
+  input.addEventListener('input', () => render(input.value));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    render(input.value);
+  });
+</script>

@@ -1,0 +1,46 @@
+---
+import GuideShell from './GuideShell.astro';
+import TransportTable from '@/components/blocks/TransportTable.astro';
+import TransferBox from '@/components/blocks/TransferBox.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const transferKey = guide.data.id === 'E06' ? 'transfer-tallinn-airport' : 'transfer-default';
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.transportTable && <TransportTable {...data.transportTable} />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <TransferBox offerKey={transferKey} />
+  </Fragment>
+</GuideShell>
+
+<style>
+  .verdict-box {
+    background: var(--pine-mist);
+    border-left: 4px solid var(--pine);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1.4rem;
+    margin-bottom: 1.5rem;
+    color: var(--navy-dark);
+  }
+  .verdict-box p {
+    margin: 0.65rem 0 0;
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+</style>

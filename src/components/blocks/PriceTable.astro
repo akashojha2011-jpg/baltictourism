@@ -1,0 +1,58 @@
+---
+import type { PriceRow } from '@/data/blocks/types';
+
+interface Props {
+  title?: string;
+  caption?: string;
+  rows: PriceRow[];
+}
+
+const { title = 'Prices & Costs (EUR)', caption, rows } = Astro.props;
+---
+
+<section class="data-card" aria-label={title}>
+  <div class="data-card-header">
+    <div>
+      <h3 class="data-card-title">{title}</h3>
+      {caption && <p class="data-card-caption">{caption}</p>}
+    </div>
+    <span class="eyebrow-tag">All prices in EUR (€)</span>
+  </div>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Price (EUR)</th>
+          <th scope="col">Notes</th>
+          <th scope="col">Source &amp; Checked</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr>
+            <td><strong>{row.item}</strong></td>
+            <td style="min-width: 140px; font-family: var(--font-mono); font-weight: 600; font-size: 0.86rem;">{row.priceEur}</td>
+            <td style="min-width: 220px;">{row.notes || '—'}</td>
+            <td>
+              {row.sourceUrl ? (
+                <a href={row.sourceUrl} rel="noopener noreferrer" target="_blank">
+                  {row.sourceLabel || 'Official source'}
+                </a>
+              ) : (
+                <span>{row.sourceLabel || 'Source pending'}</span>
+              )}
+              <div style="margin-top: 0.25rem; font-size: 0.78rem; color: var(--ink-muted);">
+                {row.verified ? (
+                  <span>Checked {row.dateChecked}</span>
+                ) : (
+                  <span style="color: #8a5600; font-weight: 600;">{row.dateChecked || 'Not yet verified'}</span>
+                )}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

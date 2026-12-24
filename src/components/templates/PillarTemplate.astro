@@ -1,0 +1,116 @@
+---
+import GuideShell from './GuideShell.astro';
+import QuickFacts from '@/components/blocks/QuickFacts.astro';
+import RouteMap from '@/components/blocks/RouteMap.astro';
+import InfoAccordion from '@/components/blocks/InfoAccordion.astro';
+import RelatedGuides from '@/components/blocks/RelatedGuides.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+  sectionGuides: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks, sectionGuides } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const railGuides = sectionGuides.slice(0, 5);
+const sectionIds = new Set(sectionGuides.map((g) => g.id));
+const uniqueRelatedLinks = relatedLinks.filter((lk) => !sectionIds.has(lk.id));
+const heroTheme = guide.data.country === 'Estonia' || guide.data.cityArea === 'Tallinn' ? 'pine' : 'navy';
+---
+
+<GuideShell
+  guide={guide}
+  breadcrumbs={breadcrumbs}
+  parentLink={parentLink}
+  relatedLinks={uniqueRelatedLinks}
+  splitHero={true}
+  heroTheme={heroTheme}
+>
+  <div slot="hero-rail" class="rail-panel">
+    <span class="eyebrow-box">Guides in This Section</span>
+    {railGuides.length > 0 ? (
+      <ul class="rail-story-list">
+        {railGuides.map((lk) => (
+          <li>
+            <div class="eyebrow-tag">
+              {lk.pageType}
+            </div>
+            <a href={lk.url}>{lk.title}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p style="font-size: 0.9rem; color: var(--ink-muted); margin-top: 1rem;">
+        Additional guides in this section will appear here automatically as they are published.
+      </p>
+    )}
+    <a href="#section-directory" class="btn btn-outline btn-sm" style="margin-top: 1.25rem;">
+      View all {sectionGuides.length} guides
+    </a>
+  </div>
+
+  <Fragment slot="before-body">
+    {data.quickFacts && (
+      <QuickFacts
+        title={`${guide.data.cityArea || guide.data.country} Quick Facts`}
+        items={data.quickFacts}
+        dateChecked={data.quickFactsChecked}
+      />
+    )}
+    {data.map && <RouteMap config={data.map} title="Section Map" />}
+  </Fragment>
+
+  <slot />
+
+  <div slot="after-body" id="section-directory">
+    <RelatedGuides title="All Guides in This Section" links={sectionGuides} />
+  </div>
+
+  <Fragment slot="bottom-band">
+    {data.accordion && (
+      <InfoAccordion
+        title={`${guide.data.cityArea || guide.data.country} Travel Information`}
+        items={data.accordion.items}
+        fullBleed={true}
+      />
+    )}
+  </Fragment>
+</GuideShell>
+
+<style>
+  .rail-panel {
+    color: var(--navy-dark);
+  }
+
+  .rail-story-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .rail-story-list li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .rail-story-list a {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy-dark);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+
+  .rail-story-list a:hover {
+    color: var(--pine);
+    text-decoration: underline;
+  }
+</style>

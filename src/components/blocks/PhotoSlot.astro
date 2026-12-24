@@ -1,0 +1,198 @@
+---
+interface PhotoCredit {
+  provider: 'unsplash' | 'pexels' | 'wikimedia' | 'local';
+  url: string;
+  alt: string;
+  photographerName: string;
+  photographerUrl?: string;
+  photoPageUrl: string;
+  license?: string;
+  licenseUrl?: string;
+  caption?: string;
+}
+
+interface Props {
+  photo?: PhotoCredit;
+  searchTerm?: string;
+  aspect?: string;
+  label?: string;
+  darkBg?: boolean;
+  loading?: 'eager' | 'lazy';
+  fetchpriority?: 'high' | 'auto';
+  showCredit?: boolean;
+}
+
+const {
+  photo,
+  searchTerm = 'Baltic old town',
+  aspect = '16 / 10',
+  label,
+  darkBg = false,
+  loading = 'lazy',
+  fetchpriority = 'auto',
+  showCredit = true,
+} = Astro.props;
+
+const providerLabel =
+  photo?.provider === 'unsplash'
+    ? 'Unsplash'
+    : photo?.provider === 'pexels'
+      ? 'Pexels'
+      : photo?.provider === 'wikimedia'
+        ? 'Wikimedia Commons'
+        : '';
+---
+
+<figure class:list={['photo-slot', darkBg && 'is-dark']}>
+  {photo ? (
+    <>
+      <div class="photo-frame" style={`aspect-ratio: ${aspect};`}>
+        <img
+          src={photo.url}
+          alt={photo.alt}
+          loading={loading}
+          decoding={loading === 'eager' ? 'sync' : 'async'}
+          fetchpriority={fetchpriority}
+        />
+      </div>
+      {showCredit && (
+      <figcaption class="photo-credit">
+        {photo.caption && <span>{photo.caption} · </span>}
+        {photo.provider === 'local' ? (
+          <span>{photo.photographerName}</span>
+        ) : (
+          <>
+            Photo by{' '}
+            {photo.photographerUrl ? (
+              <a href={photo.photographerUrl} rel="noopener noreferrer" target="_blank">
+                {photo.photographerName}
+              </a>
+            ) : (
+              <span>{photo.photographerName}</span>
+            )}
+            {photo.license && (
+              <>
+                {' · '}
+                {photo.licenseUrl ? (
+                  <a href={photo.licenseUrl} rel="noopener noreferrer" target="_blank">
+                    {photo.license}
+                  </a>
+                ) : (
+                  <span>{photo.license}</span>
+                )}
+              </>
+            )}
+            {providerLabel && (
+              <>
+                {' · '}
+                <a href={photo.photoPageUrl} rel="noopener noreferrer" target="_blank">
+                  {providerLabel}
+                </a>
+              </>
+            )}
+          </>
+        )}
+      </figcaption>
+      )}
+    </>
+  ) : (
+    <div
+      class="photo-placeholder"
+      style={`aspect-ratio: ${aspect};`}
+      role="img"
+      aria-label={label || searchTerm}
+    >
+      <div class="placeholder-inner">
+        <span class="placeholder-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <circle cx="8.5" cy="9.5" r="1.5"></circle>
+            <path d="M21 15l-5-5L5 20"></path>
+          </svg>
+        </span>
+      </div>
+    </div>
+  )}
+</figure>
+
+<style>
+  .photo-slot {
+    margin: 0;
+    width: 100%;
+  }
+
+  .photo-frame {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
+
+  .photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    background:
+      linear-gradient(135deg, rgba(12, 34, 56, 0.08) 0%, rgba(30, 66, 53, 0.14) 100%),
+      repeating-linear-gradient(
+        -45deg,
+        #eceee9,
+        #eceee9 12px,
+        #e4e7e1 12px,
+        #e4e7e1 24px
+      );
+    border: 1px dashed #b9c1ba;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .is-dark .photo-placeholder {
+    background:
+      linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--ink-on-dark);
+  }
+
+  .placeholder-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    max-width: 28ch;
+  }
+
+  .placeholder-icon {
+    opacity: 0.65;
+  }
+
+  .photo-credit {
+    margin-top: 0.55rem;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    color: var(--ink-muted);
+  }
+
+  .photo-credit a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .is-dark .photo-credit {
+    color: rgba(237, 242, 245, 0.8);
+  }
+
+  .is-dark .photo-credit a {
+    color: #f4d399;
+  }
+</style>

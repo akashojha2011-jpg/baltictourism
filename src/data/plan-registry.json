@@ -1,0 +1,3481 @@
+[
+  {
+    "id": "P1",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "Planning your first Baltics trip: where to go, how long to stay and what to know",
+    "url": "/baltics/",
+    "parentId": "",
+    "linkToIds": [
+      "P2",
+      "P3",
+      "P4",
+      "P6",
+      "P8",
+      "P10",
+      "B05",
+      "B06",
+      "B13",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B20",
+      "B21",
+      "B26",
+      "B27",
+      "B28",
+      "B29",
+      "B30"
+    ],
+    "metaTitle": "Baltics travel guide: how to plan your first trip",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "P2",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "Baltic itineraries for 4 to 14 days, and how to choose the right one",
+    "url": "/baltics/itineraries/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "P3",
+      "B01",
+      "B02",
+      "B07",
+      "B08",
+      "B09",
+      "B24",
+      "B25"
+    ],
+    "metaTitle": "Baltic itineraries: 4 to 14 days",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "P3",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "Getting around the Baltics: when to take the bus, the train or a rental car",
+    "url": "/baltics/transport/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "P2",
+      "B03",
+      "B04",
+      "B10",
+      "B11",
+      "B12",
+      "B22",
+      "B23"
+    ],
+    "metaTitle": "Getting around the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "P4",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "Estonia travel guide: where to go beyond Tallinn's Old Town",
+    "url": "/estonia/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "P2",
+      "P3",
+      "P5",
+      "E21",
+      "E22",
+      "E23",
+      "E24",
+      "E25",
+      "E26",
+      "E27",
+      "E28",
+      "E29",
+      "E30",
+      "E31",
+      "E32",
+      "E33",
+      "E34",
+      "E35",
+      "E36",
+      "E37",
+      "E38",
+      "E39",
+      "E40",
+      "C22",
+      "C23"
+    ],
+    "metaTitle": "Estonia travel guide: where to go beyond Tallinn's Old Town",
+    "photoSearchTerm": "Estonia city"
+  },
+  {
+    "id": "P5",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Pillar",
+    "title": "Tallinn travel guide: how to plan a first visit without rushing it",
+    "url": "/estonia/tallinn/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "P2",
+      "P3",
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "E17",
+      "E18",
+      "E19",
+      "E20"
+    ],
+    "metaTitle": "Tallinn travel guide",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "P6",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "Latvia travel guide: what to see in Riga and far beyond it",
+    "url": "/latvia/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "P2",
+      "P3",
+      "P7",
+      "L17",
+      "L18",
+      "L19",
+      "L20",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L25",
+      "L26",
+      "L27",
+      "L28",
+      "L29",
+      "L30",
+      "L31",
+      "L32",
+      "L33",
+      "L34",
+      "L35",
+      "C16",
+      "C19",
+      "C24"
+    ],
+    "metaTitle": "Latvia travel guide: what to see in Riga and far beyond it",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "P7",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Pillar",
+    "title": "Riga travel guide for first-time visitors: Old Town, Art Nouveau and more",
+    "url": "/latvia/riga/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "P2",
+      "P3",
+      "L01",
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06",
+      "L07",
+      "L08",
+      "L09",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14"
+    ],
+    "metaTitle": "Riga travel guide",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "P8",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "Lithuania travel guide: from Vilnius to the dunes of the Curonian Spit",
+    "url": "/lithuania/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "P2",
+      "P3",
+      "P9",
+      "T15",
+      "T16",
+      "T17",
+      "T18",
+      "T19",
+      "T20",
+      "T21",
+      "T22",
+      "T23",
+      "T24",
+      "T25",
+      "T26",
+      "T27",
+      "T28",
+      "T29",
+      "T30",
+      "T31",
+      "T32",
+      "T33",
+      "T34",
+      "T35",
+      "C25"
+    ],
+    "metaTitle": "Lithuania travel guide",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "P9",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Pillar",
+    "title": "Vilnius travel guide: what to know before your first visit",
+    "url": "/lithuania/vilnius/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "P2",
+      "P3",
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08",
+      "T09",
+      "T10",
+      "T11",
+      "T12",
+      "T13",
+      "T14"
+    ],
+    "metaTitle": "Vilnius travel guide: what to know before your first visit",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "P10",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Pillar",
+    "title": "What a Baltics trip really costs, from hostel budgets to comfortable stays",
+    "url": "/baltics/budget/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "P3",
+      "B14",
+      "B19"
+    ],
+    "metaTitle": "Baltics on a budget: real costs",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "E01",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Things to do",
+    "title": "What to do in Tallinn on your first visit, and what you can safely skip",
+    "url": "/estonia/tallinn/things-to-do/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E02",
+      "E03",
+      "E04",
+      "P2"
+    ],
+    "metaTitle": "Things to do in Tallinn for first-timers",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E02",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Tallinn: the best areas for first-timers, couples and budgets",
+    "url": "/estonia/tallinn/where-to-stay/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E01",
+      "E03",
+      "E04",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Tallinn: best areas",
+    "photoSearchTerm": "Tallinn old town street"
+  },
+  {
+    "id": "E03",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Walking route",
+    "title": "A self-guided walk through Tallinn Old Town, with the best viewpoints on the way",
+    "url": "/estonia/tallinn/old-town-walk/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E02",
+      "E04",
+      "E01",
+      "P3"
+    ],
+    "metaTitle": "Tallinn Old Town self-guided walking route",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E04",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Itinerary",
+    "title": "One day in Tallinn from a cruise ship or ferry: how to use your time well",
+    "url": "/estonia/tallinn/one-day/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E03",
+      "E05",
+      "E02",
+      "P2",
+      "E22"
+    ],
+    "metaTitle": "One day in Tallinn from a cruise ship or ferry",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E05",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Itinerary",
+    "title": "How to spend 2 or 3 days in Tallinn without trying to see everything",
+    "url": "/estonia/tallinn/3-days/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E04",
+      "E06",
+      "E03",
+      "P2",
+      "E22"
+    ],
+    "metaTitle": "2 and 3 days in Tallinn",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E06",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Getting there",
+    "title": "How to get from Tallinn Airport to the Old Town by tram, bus or taxi",
+    "url": "/estonia/tallinn/airport-to-city/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E05",
+      "E07",
+      "E04",
+      "P3"
+    ],
+    "metaTitle": "Tallinn Airport to the city center",
+    "photoSearchTerm": "Tallinn train bus station"
+  },
+  {
+    "id": "E07",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Neighborhood guide",
+    "title": "Exploring Kalamaja and Telliskivi, Tallinn's creative side beyond the Old Town",
+    "url": "/estonia/tallinn/kalamaja-telliskivi/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E06",
+      "E08",
+      "E05",
+      "P3"
+    ],
+    "metaTitle": "Kalamaja and Telliskivi guide",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E08",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Neighborhood guide",
+    "title": "A slow day in Kadriorg: the palace, the park and the Kumu art museum",
+    "url": "/estonia/tallinn/kadriorg/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E07",
+      "E09",
+      "E06",
+      "P3"
+    ],
+    "metaTitle": "Kadriorg and Kumu guide",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E09",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "List guide",
+    "title": "Which Tallinn museums are worth your time and ticket money?",
+    "url": "/estonia/tallinn/museums/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E08",
+      "E10",
+      "E07",
+      "P3"
+    ],
+    "metaTitle": "Which Tallinn museums are worth your time and ticket money?",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E10",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Is it worth it",
+    "title": "Is the Tallinn Card worth it? How to work it out for your own trip",
+    "url": "/estonia/tallinn/tallinn-card/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E09",
+      "E11",
+      "E08",
+      "P3"
+    ],
+    "metaTitle": "Is the Tallinn Card worth it?",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E11",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Food guide",
+    "title": "Where to eat in Tallinn, and how much a meal is likely to cost you",
+    "url": "/estonia/tallinn/where-to-eat/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E10",
+      "E12",
+      "E09",
+      "P3"
+    ],
+    "metaTitle": "Where to eat in Tallinn and what it costs",
+    "photoSearchTerm": "Estonia traditional food"
+  },
+  {
+    "id": "E12",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Getting there",
+    "title": "How to use public transport in Tallinn: tickets, trams and buses explained",
+    "url": "/estonia/tallinn/public-transport/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E11",
+      "E13",
+      "E10",
+      "P3"
+    ],
+    "metaTitle": "Tallinn public transport and tickets",
+    "photoSearchTerm": "Tallinn train bus station"
+  },
+  {
+    "id": "E13",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Seasonal guide",
+    "title": "Visiting the Tallinn Christmas Market: when to go and what to expect",
+    "url": "/estonia/tallinn/christmas-market/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E12",
+      "E14",
+      "E11",
+      "P3"
+    ],
+    "metaTitle": "Tallinn Christmas market guide",
+    "photoSearchTerm": "Tallinn Christmas market"
+  },
+  {
+    "id": "E14",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Seasonal guide",
+    "title": "Is Tallinn worth visiting in winter? Cold, daylight and things to do",
+    "url": "/estonia/tallinn/winter/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E13",
+      "E15",
+      "E12",
+      "P3"
+    ],
+    "metaTitle": "Tallinn in winter",
+    "photoSearchTerm": "Tallinn winter"
+  },
+  {
+    "id": "E15",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "List guide",
+    "title": "Where to see Tallinn's Soviet past, from museums to concrete landmarks",
+    "url": "/estonia/tallinn/soviet-sites/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E14",
+      "E16",
+      "E13",
+      "P3"
+    ],
+    "metaTitle": "Soviet history sites in Tallinn",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E16",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "List guide",
+    "title": "Tallinn with kids: places your family will actually enjoy",
+    "url": "/estonia/tallinn/with-kids/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E15",
+      "E17",
+      "E14",
+      "P3"
+    ],
+    "metaTitle": "Tallinn with kids: places your family will actually enjoy",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E17",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "List guide",
+    "title": "Where to try a sauna in Tallinn, and the etiquette to know first",
+    "url": "/estonia/tallinn/saunas/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E16",
+      "E18",
+      "E15",
+      "P3"
+    ],
+    "metaTitle": "Saunas in Tallinn: where and how",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E18",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "List guide",
+    "title": "A relaxed guide to Tallinn's nightlife and craft beer bars",
+    "url": "/estonia/tallinn/nightlife/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E17",
+      "E19",
+      "E16",
+      "P3"
+    ],
+    "metaTitle": "A relaxed guide to Tallinn's nightlife and craft beer bars",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E19",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "List guide",
+    "title": "The best day trips from Tallinn, with and without a car",
+    "url": "/estonia/tallinn/day-trips/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E18",
+      "E20",
+      "E17",
+      "P3"
+    ],
+    "metaTitle": "The best day trips from Tallinn, with and without a car",
+    "photoSearchTerm": "Tallinn city"
+  },
+  {
+    "id": "E20",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tallinn",
+    "pageType": "Getting there",
+    "title": "Tallinn to Helsinki by ferry: how to make a day trip of it",
+    "url": "/estonia/tallinn/helsinki-day-trip/",
+    "parentId": "P5",
+    "linkToIds": [
+      "P5",
+      "E19",
+      "E18",
+      "E17",
+      "P3"
+    ],
+    "metaTitle": "Tallinn to Helsinki by ferry: how to make a day trip of it",
+    "photoSearchTerm": "Tallinn train bus station"
+  },
+  {
+    "id": "E21",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Lahemaa",
+    "pageType": "Nature guide",
+    "title": "How to visit Lahemaa National Park from Tallinn without a car",
+    "url": "/estonia/lahemaa/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E22",
+      "E23",
+      "E24",
+      "P3"
+    ],
+    "metaTitle": "Lahemaa National Park without a car",
+    "photoSearchTerm": "Lahemaa landscape"
+  },
+  {
+    "id": "E22",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "Tartu",
+    "pageType": "City or island guide",
+    "title": "Is Tartu worth visiting? What to see in Estonia's university city",
+    "url": "/estonia/tartu/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E21",
+      "E23",
+      "E24",
+      "C01",
+      "C02",
+      "C03",
+      "P2"
+    ],
+    "metaTitle": "Tartu travel guide",
+    "photoSearchTerm": "Tartu city"
+  },
+  {
+    "id": "E23",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Saaremaa",
+    "pageType": "City or island guide",
+    "title": "Planning a trip to Saaremaa: how to get there and what to see",
+    "url": "/estonia/saaremaa/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E22",
+      "E24",
+      "E21",
+      "P2"
+    ],
+    "metaTitle": "Saaremaa travel guide",
+    "photoSearchTerm": "Saaremaa city"
+  },
+  {
+    "id": "E24",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Pärnu",
+    "pageType": "City or island guide",
+    "title": "Is Pärnu worth a visit? Beaches, spas and life outside summer",
+    "url": "/estonia/parnu/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E23",
+      "E25",
+      "E22",
+      "C04",
+      "C05",
+      "C06",
+      "P2"
+    ],
+    "metaTitle": "Pärnu travel guide",
+    "photoSearchTerm": "Pärnu city"
+  },
+  {
+    "id": "E25",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Narva",
+    "pageType": "City or island guide",
+    "title": "Visiting Narva from Tallinn: what to see on Estonia's eastern border",
+    "url": "/estonia/narva/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E24",
+      "E26",
+      "E23",
+      "P2"
+    ],
+    "metaTitle": "Narva day trip: what to know",
+    "photoSearchTerm": "Narva city"
+  },
+  {
+    "id": "E26",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Haapsalu",
+    "pageType": "City or island guide",
+    "title": "Haapsalu travel guide: castle walls, wooden streets and seaside calm",
+    "url": "/estonia/haapsalu/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E25",
+      "E27",
+      "E24",
+      "P2"
+    ],
+    "metaTitle": "Haapsalu travel guide",
+    "photoSearchTerm": "Haapsalu city"
+  },
+  {
+    "id": "E27",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Hiiumaa",
+    "pageType": "City or island guide",
+    "title": "Planning a trip to Hiiumaa: lighthouses, ferries and quiet roads",
+    "url": "/estonia/hiiumaa/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E26",
+      "E28",
+      "E25",
+      "P2"
+    ],
+    "metaTitle": "Hiiumaa travel guide",
+    "photoSearchTerm": "Hiiumaa city"
+  },
+  {
+    "id": "E28",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Muhu",
+    "pageType": "City or island guide",
+    "title": "How to visit Muhu Island, and why it deserves more than a drive-through",
+    "url": "/estonia/muhu/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E27",
+      "E29",
+      "E26",
+      "P2"
+    ],
+    "metaTitle": "Muhu island guide",
+    "photoSearchTerm": "Muhu city"
+  },
+  {
+    "id": "E29",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Kihnu",
+    "pageType": "City or island guide",
+    "title": "Visiting Kihnu Island: how to get there and how to be a good guest",
+    "url": "/estonia/kihnu/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E28",
+      "E30",
+      "E27",
+      "P2"
+    ],
+    "metaTitle": "Kihnu island guide",
+    "photoSearchTerm": "Kihnu city"
+  },
+  {
+    "id": "E30",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Soomaa",
+    "pageType": "Nature guide",
+    "title": "Visiting Soomaa National Park during the spring floods of the fifth season",
+    "url": "/estonia/soomaa/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E29",
+      "E31",
+      "E28",
+      "P3"
+    ],
+    "metaTitle": "Soomaa National Park and the fifth season",
+    "photoSearchTerm": "Soomaa landscape"
+  },
+  {
+    "id": "E31",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Viljandi",
+    "pageType": "City or island guide",
+    "title": "Viljandi travel guide: lake views, castle ruins and folk music",
+    "url": "/estonia/viljandi/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E30",
+      "E32",
+      "E29",
+      "P2"
+    ],
+    "metaTitle": "Viljandi travel guide",
+    "photoSearchTerm": "Viljandi city"
+  },
+  {
+    "id": "E32",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Otepää",
+    "pageType": "City or island guide",
+    "title": "What to do in Otepää and southern Estonia in summer and winter",
+    "url": "/estonia/otepaa/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E31",
+      "E33",
+      "E30",
+      "P2"
+    ],
+    "metaTitle": "Otepää and southern Estonia",
+    "photoSearchTerm": "Otepää city"
+  },
+  {
+    "id": "E33",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "The best bog walks in Estonia for beginners and longer hikes",
+    "url": "/estonia/bog-walks/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E32",
+      "E34",
+      "E31",
+      "P3"
+    ],
+    "metaTitle": "The best bog walks in Estonia for beginners and longer hikes",
+    "photoSearchTerm": "Estonia landscape"
+  },
+  {
+    "id": "E34",
+    "wave": 1,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "When is the best time to visit Estonia? A season-by-season answer",
+    "url": "/estonia/best-time-to-visit/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E33",
+      "E35",
+      "E32",
+      "P3"
+    ],
+    "metaTitle": "Best time to visit Estonia",
+    "photoSearchTerm": "Estonia city"
+  },
+  {
+    "id": "E35",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "How many days do you need in Estonia for a first trip?",
+    "url": "/estonia/how-many-days/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E34",
+      "E36",
+      "E33",
+      "P3"
+    ],
+    "metaTitle": "How many days do you need in Estonia for a first trip?",
+    "photoSearchTerm": "Estonia city"
+  },
+  {
+    "id": "E36",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "Estonia itineraries for 5 or 7 days, by car or public transport",
+    "url": "/estonia/itinerary/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E35",
+      "E37",
+      "E34",
+      "P2",
+      "P5",
+      "E22"
+    ],
+    "metaTitle": "Estonia 5 and 7 day itineraries",
+    "photoSearchTerm": "Estonia city"
+  },
+  {
+    "id": "E37",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Costs",
+    "title": "Is Estonia expensive? What travelers can expect to pay",
+    "url": "/estonia/costs/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E36",
+      "E38",
+      "E35",
+      "P3"
+    ],
+    "metaTitle": "Is Estonia expensive? What travelers can expect to pay",
+    "photoSearchTerm": "Estonia city"
+  },
+  {
+    "id": "E38",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Food guide",
+    "title": "What to eat in Estonia: traditional dishes worth trying at least once",
+    "url": "/estonia/food/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E37",
+      "E39",
+      "E36",
+      "P3"
+    ],
+    "metaTitle": "Estonian food: what to try",
+    "photoSearchTerm": "Estonia traditional food"
+  },
+  {
+    "id": "E39",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Planning an Estonia road trip: routes, rules and winter driving",
+    "url": "/estonia/road-trip/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E38",
+      "E40",
+      "E37",
+      "P3"
+    ],
+    "metaTitle": "Estonia road trip and driving rules",
+    "photoSearchTerm": "Estonia train bus station"
+  },
+  {
+    "id": "E40",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Is Estonia safe for travelers? Common scams and sensible precautions",
+    "url": "/estonia/safety/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "E39",
+      "E38",
+      "E37",
+      "P3"
+    ],
+    "metaTitle": "Is Estonia safe for travelers?",
+    "photoSearchTerm": "Estonia city"
+  },
+  {
+    "id": "L01",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Things to do",
+    "title": "What to do in Riga on your first visit, beyond the Old Town postcard sights",
+    "url": "/latvia/riga/things-to-do/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L02",
+      "L03",
+      "L04",
+      "P2"
+    ],
+    "metaTitle": "Things to do in Riga for first-timers",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L02",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Riga: which area suits your budget and travel style",
+    "url": "/latvia/riga/where-to-stay/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L01",
+      "L03",
+      "L04",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Riga: best areas",
+    "photoSearchTerm": "Riga old town street"
+  },
+  {
+    "id": "L03",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Walking route",
+    "title": "A self-guided walk through Riga Old Town, stop by stop",
+    "url": "/latvia/riga/old-town-walk/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L02",
+      "L04",
+      "L01",
+      "P3"
+    ],
+    "metaTitle": "A self-guided walk through Riga Old Town, stop by stop",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L04",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Itinerary",
+    "title": "How to plan 1, 2 or 3 days in Riga without backtracking",
+    "url": "/latvia/riga/3-days/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L03",
+      "L05",
+      "L02",
+      "P2",
+      "L14"
+    ],
+    "metaTitle": "How to plan 1, 2 or 3 days in Riga without backtracking",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L05",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Getting there",
+    "title": "How to get from Riga Airport to the city center by bus or taxi",
+    "url": "/latvia/riga/airport-to-city/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L04",
+      "L06",
+      "L03",
+      "P3"
+    ],
+    "metaTitle": "Riga Airport to the city center",
+    "photoSearchTerm": "Riga train bus station"
+  },
+  {
+    "id": "L06",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Walking route",
+    "title": "A self-guided Art Nouveau walk in Riga, and where to look up",
+    "url": "/latvia/riga/art-nouveau/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L05",
+      "L07",
+      "L04",
+      "P3"
+    ],
+    "metaTitle": "A self-guided Art Nouveau walk in Riga, and where to look up",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L07",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Neighborhood guide",
+    "title": "Visiting Riga Central Market: what to eat, buy and look out for",
+    "url": "/latvia/riga/central-market/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L06",
+      "L08",
+      "L05",
+      "P3"
+    ],
+    "metaTitle": "Riga Central Market guide",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L08",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "List guide",
+    "title": "Which Riga museums are worth visiting if you only have time for a few?",
+    "url": "/latvia/riga/museums/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L07",
+      "L09",
+      "L06",
+      "P3"
+    ],
+    "metaTitle": "Riga museums: which are worth it",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L09",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Getting there",
+    "title": "How to use public transport in Riga: tickets, trams and buses explained",
+    "url": "/latvia/riga/public-transport/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L08",
+      "L10",
+      "L07",
+      "P3"
+    ],
+    "metaTitle": "Riga public transport and tickets",
+    "photoSearchTerm": "Riga train bus station"
+  },
+  {
+    "id": "L10",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Seasonal guide",
+    "title": "Visiting Riga's Christmas markets: where to go and what to expect",
+    "url": "/latvia/riga/christmas-markets/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L09",
+      "L11",
+      "L08",
+      "P3"
+    ],
+    "metaTitle": "Riga Christmas markets",
+    "photoSearchTerm": "Riga Christmas market"
+  },
+  {
+    "id": "L11",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "Food guide",
+    "title": "Where to eat in Riga, from market stalls to Latvian restaurants",
+    "url": "/latvia/riga/where-to-eat/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L10",
+      "L12",
+      "L09",
+      "P3"
+    ],
+    "metaTitle": "Where to eat in Riga",
+    "photoSearchTerm": "Latvia traditional food"
+  },
+  {
+    "id": "L12",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "List guide",
+    "title": "A night out in Riga: where to go and which bar scams to avoid",
+    "url": "/latvia/riga/nightlife/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L11",
+      "L13",
+      "L10",
+      "P3"
+    ],
+    "metaTitle": "Riga nightlife: areas and scams to avoid",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L13",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "List guide",
+    "title": "Where to learn about Riga's Soviet years, and what to expect there",
+    "url": "/latvia/riga/soviet-sites/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L12",
+      "L14",
+      "L11",
+      "P3"
+    ],
+    "metaTitle": "Soviet history sites in Riga",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L14",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Riga",
+    "pageType": "List guide",
+    "title": "The best day trips from Riga by train, bus or car",
+    "url": "/latvia/riga/day-trips/",
+    "parentId": "P7",
+    "linkToIds": [
+      "P7",
+      "L13",
+      "L12",
+      "L11",
+      "P3"
+    ],
+    "metaTitle": "The best day trips from Riga by train, bus or car",
+    "photoSearchTerm": "Riga city"
+  },
+  {
+    "id": "L15",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Sigulda",
+    "pageType": "Getting there",
+    "title": "How to plan a day trip from Riga to Sigulda and Turaida Castle",
+    "url": "/latvia/sigulda/from-riga/",
+    "parentId": "C19",
+    "linkToIds": [
+      "C19",
+      "C20",
+      "C21",
+      "P3"
+    ],
+    "metaTitle": "Riga to Sigulda and Turaida day trip",
+    "photoSearchTerm": "Sigulda train bus station"
+  },
+  {
+    "id": "L16",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "Jūrmala",
+    "pageType": "Getting there",
+    "title": "Riga to Jūrmala by train or bus: how to plan an easy beach day",
+    "url": "/latvia/jurmala/from-riga/",
+    "parentId": "C16",
+    "linkToIds": [
+      "C16",
+      "C17",
+      "C18",
+      "P3"
+    ],
+    "metaTitle": "Riga to Jūrmala: train, bus and day trip plan",
+    "photoSearchTerm": "Jūrmala train bus station"
+  },
+  {
+    "id": "L17",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Cēsis",
+    "pageType": "City or island guide",
+    "title": "Is Cēsis worth visiting? Castle ruins and old streets in Gauja country",
+    "url": "/latvia/cesis/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L18",
+      "L19",
+      "L20",
+      "P2"
+    ],
+    "metaTitle": "Cēsis travel guide",
+    "photoSearchTerm": "Cēsis city"
+  },
+  {
+    "id": "L18",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "How to explore Gauja National Park: trails, castles and transport",
+    "url": "/latvia/gauja-national-park/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L17",
+      "L19",
+      "L20",
+      "P3"
+    ],
+    "metaTitle": "Gauja National Park guide",
+    "photoSearchTerm": "Latvia landscape"
+  },
+  {
+    "id": "L19",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Visiting Rundāle Palace from Riga: how to get there and how long to stay",
+    "url": "/latvia/rundale-palace/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L18",
+      "L20",
+      "L17",
+      "P3"
+    ],
+    "metaTitle": "Rundāle Palace from Riga",
+    "photoSearchTerm": "Latvia train bus station"
+  },
+  {
+    "id": "L20",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "How to visit the Great Kemeri Bog boardwalk from Riga",
+    "url": "/latvia/kemeri/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L19",
+      "L21",
+      "L18",
+      "P3"
+    ],
+    "metaTitle": "How to visit the Great Kemeri Bog boardwalk from Riga",
+    "photoSearchTerm": "Latvia landscape"
+  },
+  {
+    "id": "L21",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Kuldīga",
+    "pageType": "City or island guide",
+    "title": "Kuldīga travel guide: the wide waterfall, old lanes and how to get there",
+    "url": "/latvia/kuldiga/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L20",
+      "L22",
+      "L19",
+      "P2"
+    ],
+    "metaTitle": "Kuldīga travel guide",
+    "photoSearchTerm": "Kuldīga city"
+  },
+  {
+    "id": "L22",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Liepāja",
+    "pageType": "City or island guide",
+    "title": "Is Liepāja worth the trip? Beaches, music and the Karosta district",
+    "url": "/latvia/liepaja/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L21",
+      "L23",
+      "L20",
+      "C13",
+      "C14",
+      "C15",
+      "P2"
+    ],
+    "metaTitle": "Liepāja travel guide",
+    "photoSearchTerm": "Liepāja city"
+  },
+  {
+    "id": "L23",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Ventspils",
+    "pageType": "City or island guide",
+    "title": "Ventspils travel guide: what to do in Latvia's tidy port city",
+    "url": "/latvia/ventspils/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L22",
+      "L24",
+      "L21",
+      "P2"
+    ],
+    "metaTitle": "Ventspils travel guide",
+    "photoSearchTerm": "Ventspils city"
+  },
+  {
+    "id": "L24",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "Road tripping to Cape Kolka and the villages of the Livonian coast",
+    "url": "/latvia/cape-kolka/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L23",
+      "L25",
+      "L22",
+      "P3"
+    ],
+    "metaTitle": "Cape Kolka and the Livonian coast",
+    "photoSearchTerm": "Latvia landscape"
+  },
+  {
+    "id": "L25",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "Exploring Latgale: Latvia's lake district and its quieter side",
+    "url": "/latvia/latgale/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L24",
+      "L26",
+      "L23",
+      "P3"
+    ],
+    "metaTitle": "Latgale lake district",
+    "photoSearchTerm": "Latvia landscape"
+  },
+  {
+    "id": "L26",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "The best beaches in Latvia, and how to reach them",
+    "url": "/latvia/beaches/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L25",
+      "L27",
+      "L24",
+      "P3"
+    ],
+    "metaTitle": "The best beaches in Latvia, and how to reach them",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L27",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "Latvia's castles and manor houses worth going out of your way for",
+    "url": "/latvia/castles/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L26",
+      "L28",
+      "L25",
+      "P3"
+    ],
+    "metaTitle": "Castles and manor houses in Latvia",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L28",
+    "wave": 1,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "When is the best time to visit Latvia? What each season is like",
+    "url": "/latvia/best-time-to-visit/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L27",
+      "L29",
+      "L26",
+      "P3"
+    ],
+    "metaTitle": "Best time to visit Latvia",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L29",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "How many days do you need in Latvia on a first trip?",
+    "url": "/latvia/how-many-days/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L28",
+      "L30",
+      "L27",
+      "P3"
+    ],
+    "metaTitle": "How many days do you need in Latvia on a first trip?",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L30",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "Latvia itineraries for 5 or 7 days that go beyond Riga",
+    "url": "/latvia/itinerary/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L29",
+      "L31",
+      "L28",
+      "P2",
+      "P7",
+      "L14"
+    ],
+    "metaTitle": "Latvia itineraries for 5 or 7 days that go beyond Riga",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L31",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Costs",
+    "title": "Is Latvia expensive? A realistic look at travel costs",
+    "url": "/latvia/costs/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L30",
+      "L32",
+      "L29",
+      "P3"
+    ],
+    "metaTitle": "Is Latvia expensive? A realistic look at travel costs",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L32",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Food guide",
+    "title": "What to eat and drink in Latvia, from grey peas to Black Balsam",
+    "url": "/latvia/food/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L31",
+      "L33",
+      "L30",
+      "P3"
+    ],
+    "metaTitle": "Latvian food and drink",
+    "photoSearchTerm": "Latvia traditional food"
+  },
+  {
+    "id": "L33",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Planning a Latvia road trip: routes, road rules and gravel stretches",
+    "url": "/latvia/road-trip/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L32",
+      "L34",
+      "L31",
+      "P3"
+    ],
+    "metaTitle": "Latvia road trip and driving rules",
+    "photoSearchTerm": "Latvia train bus station"
+  },
+  {
+    "id": "L34",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "What happens in a Latvian pirts? A first-timer's guide to the bathhouse",
+    "url": "/latvia/pirts/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L33",
+      "L35",
+      "L32",
+      "P3"
+    ],
+    "metaTitle": "Latvian bathhouse (pirts) guide",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "L35",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Is Latvia safe for travelers? What to watch out for",
+    "url": "/latvia/safety/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "L34",
+      "L33",
+      "L32",
+      "P3"
+    ],
+    "metaTitle": "Is Latvia safe for travelers? What to watch out for",
+    "photoSearchTerm": "Latvia city"
+  },
+  {
+    "id": "T01",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Things to do",
+    "title": "What to do in Vilnius on your first visit, and what to leave for next time",
+    "url": "/lithuania/vilnius/things-to-do/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T02",
+      "T03",
+      "T04",
+      "P2"
+    ],
+    "metaTitle": "Things to do in Vilnius for first-timers",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T02",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Vilnius: the best areas for first-time visitors",
+    "url": "/lithuania/vilnius/where-to-stay/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T01",
+      "T03",
+      "T04",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Vilnius: best areas",
+    "photoSearchTerm": "Vilnius old town street"
+  },
+  {
+    "id": "T03",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Walking route",
+    "title": "A self-guided walk through Vilnius Old Town, starting at the Gate of Dawn",
+    "url": "/lithuania/vilnius/old-town-walk/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T02",
+      "T04",
+      "T01",
+      "P3"
+    ],
+    "metaTitle": "Vilnius Old Town walking route",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T04",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Itinerary",
+    "title": "How to plan 1, 2 or 3 days in Vilnius at an easy pace",
+    "url": "/lithuania/vilnius/3-days/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T03",
+      "T05",
+      "T02",
+      "P2",
+      "T14"
+    ],
+    "metaTitle": "How to plan 1, 2 or 3 days in Vilnius at an easy pace",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T05",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Getting there",
+    "title": "How to get from Vilnius Airport to the city center by bus, train or taxi",
+    "url": "/lithuania/vilnius/airport-to-city/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T04",
+      "T06",
+      "T03",
+      "P3"
+    ],
+    "metaTitle": "Vilnius Airport to the city center",
+    "photoSearchTerm": "Vilnius train bus station"
+  },
+  {
+    "id": "T06",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Neighborhood guide",
+    "title": "A walk around Užupis, the Vilnius neighborhood that calls itself a republic",
+    "url": "/lithuania/vilnius/uzupis/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T05",
+      "T07",
+      "T04",
+      "P3"
+    ],
+    "metaTitle": "Užupis guide",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T07",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "List guide",
+    "title": "Which Vilnius museums are worth your time on a short visit?",
+    "url": "/lithuania/vilnius/museums/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T06",
+      "T08",
+      "T05",
+      "P3"
+    ],
+    "metaTitle": "Which Vilnius museums are worth your time on a short visit?",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T08",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "List guide",
+    "title": "Exploring Jewish heritage in Vilnius: places of memory and how to visit",
+    "url": "/lithuania/vilnius/jewish-heritage/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T07",
+      "T09",
+      "T06",
+      "P3"
+    ],
+    "metaTitle": "Jewish heritage in Vilnius",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T09",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Getting there",
+    "title": "How to use public transport in Vilnius: tickets and routes explained",
+    "url": "/lithuania/vilnius/public-transport/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T08",
+      "T10",
+      "T07",
+      "P3"
+    ],
+    "metaTitle": "Vilnius public transport and tickets",
+    "photoSearchTerm": "Vilnius train bus station"
+  },
+  {
+    "id": "T10",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Seasonal guide",
+    "title": "Visiting the Vilnius Christmas Market: when to go and what to see",
+    "url": "/lithuania/vilnius/christmas-market/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T09",
+      "T11",
+      "T08",
+      "P3"
+    ],
+    "metaTitle": "Vilnius Christmas market",
+    "photoSearchTerm": "Vilnius Christmas market"
+  },
+  {
+    "id": "T11",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Food guide",
+    "title": "Where to eat in Vilnius, and where to try a good plate of cepelinai",
+    "url": "/lithuania/vilnius/where-to-eat/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T10",
+      "T12",
+      "T09",
+      "P3"
+    ],
+    "metaTitle": "Where to eat in Vilnius",
+    "photoSearchTerm": "Lithuania traditional food"
+  },
+  {
+    "id": "T12",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "Is it worth it",
+    "title": "Hot air ballooning over Vilnius: cost, season and what to expect",
+    "url": "/lithuania/vilnius/hot-air-balloon/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T11",
+      "T13",
+      "T10",
+      "P3"
+    ],
+    "metaTitle": "Hot air ballooning over Vilnius",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T13",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "List guide",
+    "title": "Where to see Vilnius's Soviet history, from the KGB museum to the TV Tower",
+    "url": "/lithuania/vilnius/soviet-sites/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T12",
+      "T14",
+      "T11",
+      "P3"
+    ],
+    "metaTitle": "Soviet history sites in Vilnius",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T14",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Vilnius",
+    "pageType": "List guide",
+    "title": "The best day trips from Vilnius by train, bus or car",
+    "url": "/lithuania/vilnius/day-trips/",
+    "parentId": "P9",
+    "linkToIds": [
+      "P9",
+      "T13",
+      "T12",
+      "T11",
+      "P3"
+    ],
+    "metaTitle": "The best day trips from Vilnius by train, bus or car",
+    "photoSearchTerm": "Vilnius city"
+  },
+  {
+    "id": "T15",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Trakai",
+    "pageType": "Getting there",
+    "title": "How to plan a day trip from Vilnius to Trakai Island Castle",
+    "url": "/lithuania/trakai/from-vilnius/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T16",
+      "T17",
+      "T18",
+      "P3"
+    ],
+    "metaTitle": "How to plan a day trip from Vilnius to Trakai Island Castle",
+    "photoSearchTerm": "Trakai train bus station"
+  },
+  {
+    "id": "T16",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "Curonian Spit",
+    "pageType": "Nature guide",
+    "title": "How to visit the Curonian Spit: dunes, pine forests and the road to Nida",
+    "url": "/lithuania/curonian-spit/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T15",
+      "T17",
+      "T18",
+      "P3"
+    ],
+    "metaTitle": "Curonian Spit guide: Nida and beyond",
+    "photoSearchTerm": "Curonian Spit landscape"
+  },
+  {
+    "id": "T17",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Kaunas",
+    "pageType": "City or island guide",
+    "title": "Is Kaunas worth visiting? What to see in Lithuania's second city",
+    "url": "/lithuania/kaunas/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T16",
+      "T18",
+      "T15",
+      "C07",
+      "C08",
+      "C09",
+      "P2"
+    ],
+    "metaTitle": "Kaunas travel guide",
+    "photoSearchTerm": "Kaunas city"
+  },
+  {
+    "id": "T18",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Klaipėda",
+    "pageType": "City or island guide",
+    "title": "Klaipėda travel guide: what to see before you cross to the Spit",
+    "url": "/lithuania/klaipeda/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T17",
+      "T19",
+      "T16",
+      "C10",
+      "C11",
+      "C12",
+      "P2"
+    ],
+    "metaTitle": "Klaipėda travel guide",
+    "photoSearchTerm": "Klaipėda city"
+  },
+  {
+    "id": "T19",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "How to visit the Hill of Crosses from Vilnius or Šiauliai",
+    "url": "/lithuania/hill-of-crosses/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T18",
+      "T20",
+      "T17",
+      "P3"
+    ],
+    "metaTitle": "How to visit the Hill of Crosses from Vilnius or Šiauliai",
+    "photoSearchTerm": "Lithuania train bus station"
+  },
+  {
+    "id": "T20",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Palanga",
+    "pageType": "City or island guide",
+    "title": "Planning a beach break in Palanga: what to do in and out of season",
+    "url": "/lithuania/palanga/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T19",
+      "T21",
+      "T18",
+      "P2"
+    ],
+    "metaTitle": "Palanga beach guide",
+    "photoSearchTerm": "Palanga city"
+  },
+  {
+    "id": "T21",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "Druskininkai",
+    "pageType": "City or island guide",
+    "title": "Druskininkai and Grūtas Park: a spa town with Soviet statues nearby",
+    "url": "/lithuania/druskininkai/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T20",
+      "T22",
+      "T19",
+      "P2"
+    ],
+    "metaTitle": "Druskininkai spa town and Grūtas Park",
+    "photoSearchTerm": "Druskininkai city"
+  },
+  {
+    "id": "T22",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "How to plan a day trip from Vilnius to the hill forts of Kernavė",
+    "url": "/lithuania/kernave/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T21",
+      "T23",
+      "T20",
+      "P3"
+    ],
+    "metaTitle": "Kernavė day trip",
+    "photoSearchTerm": "Lithuania train bus station"
+  },
+  {
+    "id": "T23",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "Exploring Aukštaitija National Park: lakes, trails and canoe routes",
+    "url": "/lithuania/aukstaitija/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T22",
+      "T24",
+      "T21",
+      "P3"
+    ],
+    "metaTitle": "Aukštaitija National Park",
+    "photoSearchTerm": "Lithuania landscape"
+  },
+  {
+    "id": "T24",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "What to do in Dzūkija National Park, Lithuania's forest country",
+    "url": "/lithuania/dzukija/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T23",
+      "T25",
+      "T22",
+      "P3"
+    ],
+    "metaTitle": "Dzūkija National Park",
+    "photoSearchTerm": "Lithuania landscape"
+  },
+  {
+    "id": "T25",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "Visiting Anykščiai and its treetop walk: how to make a day of it",
+    "url": "/lithuania/anyksciai/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T24",
+      "T26",
+      "T23",
+      "P3"
+    ],
+    "metaTitle": "Anykščiai and the treetop walk",
+    "photoSearchTerm": "Lithuania landscape"
+  },
+  {
+    "id": "T26",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "Šiauliai",
+    "pageType": "City or island guide",
+    "title": "Is Šiauliai worth a stop on the way to the Hill of Crosses?",
+    "url": "/lithuania/siauliai/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T25",
+      "T27",
+      "T24",
+      "P2"
+    ],
+    "metaTitle": "Is Šiauliai worth a stop on the way to the Hill of Crosses?",
+    "photoSearchTerm": "Šiauliai city"
+  },
+  {
+    "id": "T27",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Nature guide",
+    "title": "Visiting the Nemunas Delta: birds, boats and slow village roads",
+    "url": "/lithuania/nemunas-delta/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T26",
+      "T28",
+      "T25",
+      "P3"
+    ],
+    "metaTitle": "Nemunas Delta guide",
+    "photoSearchTerm": "Lithuania landscape"
+  },
+  {
+    "id": "T28",
+    "wave": 1,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "When is the best time to visit Lithuania? A season-by-season answer",
+    "url": "/lithuania/best-time-to-visit/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T27",
+      "T29",
+      "T26",
+      "P3"
+    ],
+    "metaTitle": "Best time to visit Lithuania",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "T29",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "How many days do you need in Lithuania to see the highlights?",
+    "url": "/lithuania/how-many-days/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T28",
+      "T30",
+      "T27",
+      "P3"
+    ],
+    "metaTitle": "How many days in Lithuania",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "T30",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "Lithuania itineraries for 5 or 7 days, with or without a car",
+    "url": "/lithuania/itinerary/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T29",
+      "T31",
+      "T28",
+      "P2",
+      "P9",
+      "T14"
+    ],
+    "metaTitle": "Lithuania itineraries for 5 or 7 days, with or without a car",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "T31",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Costs",
+    "title": "Is Lithuania expensive? What you are likely to spend",
+    "url": "/lithuania/costs/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T30",
+      "T32",
+      "T29",
+      "P3"
+    ],
+    "metaTitle": "Is Lithuania expensive? What you are likely to spend",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "T32",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Food guide",
+    "title": "What to eat in Lithuania: dishes to try beyond cepelinai",
+    "url": "/lithuania/food/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T31",
+      "T33",
+      "T30",
+      "P3"
+    ],
+    "metaTitle": "What to eat in Lithuania: dishes to try beyond cepelinai",
+    "photoSearchTerm": "Lithuania traditional food"
+  },
+  {
+    "id": "T33",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Planning a Lithuania road trip: routes and driving rules to know",
+    "url": "/lithuania/road-trip/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T32",
+      "T34",
+      "T31",
+      "P3"
+    ],
+    "metaTitle": "Lithuania road trip and driving rules",
+    "photoSearchTerm": "Lithuania train bus station"
+  },
+  {
+    "id": "T34",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "Cycling in Lithuania: where to ride and how to plan your route",
+    "url": "/lithuania/cycling/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T33",
+      "T35",
+      "T32",
+      "P3"
+    ],
+    "metaTitle": "Cycling in Lithuania",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "T35",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Is Lithuania safe for travelers? Practical things to know",
+    "url": "/lithuania/safety/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T34",
+      "T33",
+      "T32",
+      "P3"
+    ],
+    "metaTitle": "Is Lithuania safe for travelers? Practical things to know",
+    "photoSearchTerm": "Lithuania city"
+  },
+  {
+    "id": "B01",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "How to spend 7 days in the Baltics: Tallinn, Riga, Vilnius and the stops between",
+    "url": "/baltics/7-day-itinerary/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B02",
+      "B07",
+      "B08",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "7 days in the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B02",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "A 10-day Baltics itinerary that leaves room to slow down",
+    "url": "/baltics/10-day-itinerary/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B01",
+      "B07",
+      "B08",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "A 10-day Baltics itinerary that leaves room to slow down",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B03",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Tallinn to Riga by bus, train or car: which should you choose?",
+    "url": "/baltics/tallinn-to-riga/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B04",
+      "B10",
+      "B11"
+    ],
+    "metaTitle": "Tallinn to Riga: bus, train, car",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B04",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Riga to Vilnius by bus, train or car: time, cost and worthwhile stops",
+    "url": "/baltics/riga-to-vilnius/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B03",
+      "B10",
+      "B11"
+    ],
+    "metaTitle": "Riga to Vilnius: bus, train, car",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B05",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Do you need a visa for the Baltics? What to know about EES and ETIAS",
+    "url": "/baltics/entry-requirements/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B06",
+      "B13",
+      "B15",
+      "P3"
+    ],
+    "metaTitle": "Do you need a visa for the Baltics? EES and ETIAS",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B06",
+    "wave": 1,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "When is the best time to visit the Baltics? Weather, crowds and daylight",
+    "url": "/baltics/best-time-to-visit/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B05",
+      "B13",
+      "B15",
+      "P3"
+    ],
+    "metaTitle": "Best time to visit the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B07",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "Two weeks in the Baltics: a route through cities, islands and coast",
+    "url": "/baltics/14-day-itinerary/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B08",
+      "B09",
+      "B02",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "14 days in the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B08",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "Only 4 or 5 days? How to see two Baltic capitals without rushing",
+    "url": "/baltics/5-day-itinerary/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B07",
+      "B09",
+      "B02",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "4 and 5 days: two Baltic capitals",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B09",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "Planning a Baltics road trip from Tallinn to Vilnius",
+    "url": "/baltics/road-trip/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B08",
+      "B07",
+      "B02",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "Planning a Baltics road trip from Tallinn to Vilnius",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B10",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Can you travel the Baltics by train? Routes, changes and tickets",
+    "url": "/baltics/by-train/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B11",
+      "B12",
+      "B04"
+    ],
+    "metaTitle": "Baltics by train",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B11",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "How to get from Vilnius to Tallinn, and whether to stop on the way",
+    "url": "/baltics/vilnius-to-tallinn/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B10",
+      "B12",
+      "B04"
+    ],
+    "metaTitle": "Vilnius to Tallinn",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B12",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Renting a car in the Baltics: border rules, one-way fees and winter tires",
+    "url": "/baltics/car-rental/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B11",
+      "B10",
+      "B04"
+    ],
+    "metaTitle": "Car rental and cross-border rules",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B13",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Is it worth it",
+    "title": "Tallinn, Riga or Vilnius: which Baltic capital suits you best?",
+    "url": "/baltics/tallinn-vs-riga-vs-vilnius/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B15",
+      "B16",
+      "B17",
+      "P3"
+    ],
+    "metaTitle": "Tallinn vs Riga vs Vilnius",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B14",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Costs",
+    "title": "How much spending money do you need per day in the Baltics?",
+    "url": "/baltics/daily-budget/",
+    "parentId": "P10",
+    "linkToIds": [
+      "P10",
+      "B19",
+      "P3"
+    ],
+    "metaTitle": "How much spending money do you need per day in the Baltics?",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B15",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "What to pack for the Baltics in every season",
+    "url": "/baltics/packing-list/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B16",
+      "B13",
+      "B17",
+      "P3"
+    ],
+    "metaTitle": "What to pack for the Baltics in every season",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B16",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Staying connected in the Baltics: should you get an eSIM or a local SIM?",
+    "url": "/baltics/esim/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B15",
+      "B17",
+      "B18",
+      "P3"
+    ],
+    "metaTitle": "Mobile data and eSIM in the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B17",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Seasonal guide",
+    "title": "What a winter trip to the Baltics is really like",
+    "url": "/baltics/winter/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B16",
+      "B18",
+      "B15",
+      "P3"
+    ],
+    "metaTitle": "What a winter trip to the Baltics is really like",
+    "photoSearchTerm": "Tallinn winter"
+  },
+  {
+    "id": "B18",
+    "wave": 2,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Seasonal guide",
+    "title": "How to plan a Christmas market trip through the Baltic capitals",
+    "url": "/baltics/christmas-markets/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B17",
+      "B16",
+      "B20",
+      "P3"
+    ],
+    "metaTitle": "Baltic Christmas markets route",
+    "photoSearchTerm": "Tallinn winter"
+  },
+  {
+    "id": "B19",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Costs",
+    "title": "Money in the Baltics: cards, cash and when to tip",
+    "url": "/baltics/money/",
+    "parentId": "P10",
+    "linkToIds": [
+      "P10",
+      "B14",
+      "P3"
+    ],
+    "metaTitle": "Money in the Baltics: cards, cash and when to tip",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B20",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Do you need travel insurance for the Baltics? What to look for",
+    "url": "/baltics/travel-insurance/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B21",
+      "B18",
+      "B17",
+      "P3"
+    ],
+    "metaTitle": "Travel insurance for the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B21",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Is it safe to visit the Baltics near the Russian border?",
+    "url": "/baltics/safety/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B20",
+      "B18",
+      "B17",
+      "P3"
+    ],
+    "metaTitle": "Is it safe to visit the Baltics near the Russian border?",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B22",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Visiting the Baltics from the US: flights, jet lag and first-day plans",
+    "url": "/baltics/from-the-us/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B23",
+      "B12",
+      "B11"
+    ],
+    "metaTitle": "Baltics from the US: flights and jet lag",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B23",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Getting there",
+    "title": "Getting to the Baltics by ferry from Finland or Sweden",
+    "url": "/baltics/ferries/",
+    "parentId": "P3",
+    "linkToIds": [
+      "P3",
+      "B22",
+      "B12",
+      "B11"
+    ],
+    "metaTitle": "Getting to the Baltics by ferry from Finland or Sweden",
+    "photoSearchTerm": "Baltic train bus"
+  },
+  {
+    "id": "B24",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "How to add Helsinki to your Baltics itinerary",
+    "url": "/baltics/helsinki-itinerary/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B25",
+      "B09",
+      "B08",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "How to add Helsinki to your Baltics itinerary",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B25",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Itinerary",
+    "title": "How to combine Poland and the Baltics in one overland trip",
+    "url": "/baltics/poland-itinerary/",
+    "parentId": "P2",
+    "linkToIds": [
+      "P2",
+      "B24",
+      "B09",
+      "B08",
+      "P5",
+      "P7",
+      "P9",
+      "B03",
+      "B04"
+    ],
+    "metaTitle": "How to combine Poland and the Baltics in one overland trip",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B26",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "Visiting the Baltics with kids: how to plan a trip everyone enjoys",
+    "url": "/baltics/with-kids/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B27",
+      "B28",
+      "B29",
+      "P3"
+    ],
+    "metaTitle": "Baltics with kids",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B27",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Planning guide",
+    "title": "Traveling solo in the Baltics: where to stay and how to get around",
+    "url": "/baltics/solo-travel/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B26",
+      "B28",
+      "B29",
+      "P3"
+    ],
+    "metaTitle": "Solo travel in the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B28",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "Camping and campervan trips in the Baltics: rules and route ideas",
+    "url": "/baltics/campervan/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B27",
+      "B29",
+      "B26",
+      "P3"
+    ],
+    "metaTitle": "Campervan and camping guide",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "B29",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "Seasonal guide",
+    "title": "Midsummer and song festivals in the Baltics: how to plan around them",
+    "url": "/baltics/festivals/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B28",
+      "B30",
+      "B27",
+      "P3"
+    ],
+    "metaTitle": "Midsummer and song festivals",
+    "photoSearchTerm": "Tallinn winter"
+  },
+  {
+    "id": "B30",
+    "wave": 3,
+    "country": "All three",
+    "cityArea": "",
+    "pageType": "List guide",
+    "title": "UNESCO World Heritage Sites in the Baltics and how to fit them into a trip",
+    "url": "/baltics/unesco-sites/",
+    "parentId": "P1",
+    "linkToIds": [
+      "P1",
+      "B29",
+      "B28",
+      "B27",
+      "P3"
+    ],
+    "metaTitle": "UNESCO sites in the Baltics",
+    "photoSearchTerm": "Tallinn Riga Vilnius old town"
+  },
+  {
+    "id": "C01",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tartu",
+    "pageType": "Things to do",
+    "title": "What to do in Tartu if you have a day or a weekend",
+    "url": "/estonia/tartu/things-to-do/",
+    "parentId": "E22",
+    "linkToIds": [
+      "E22",
+      "C02",
+      "C03",
+      "P2"
+    ],
+    "metaTitle": "What to do in Tartu if you have a day or a weekend",
+    "photoSearchTerm": "Tartu city"
+  },
+  {
+    "id": "C02",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tartu",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Tartu: central areas and quieter choices",
+    "url": "/estonia/tartu/where-to-stay/",
+    "parentId": "E22",
+    "linkToIds": [
+      "E22",
+      "C01",
+      "C03",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Tartu: central areas and quieter choices",
+    "photoSearchTerm": "Tartu old town street"
+  },
+  {
+    "id": "C03",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Tartu",
+    "pageType": "Getting there",
+    "title": "Tallinn to Tartu by train or bus: the easiest way to get there",
+    "url": "/estonia/tartu/from-tallinn/",
+    "parentId": "E22",
+    "linkToIds": [
+      "E22",
+      "C02",
+      "C01",
+      "P3"
+    ],
+    "metaTitle": "Tallinn to Tartu: how to get there",
+    "photoSearchTerm": "Tartu train bus station"
+  },
+  {
+    "id": "C04",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Pärnu",
+    "pageType": "Things to do",
+    "title": "What to do in Pärnu, on the beach and away from it",
+    "url": "/estonia/parnu/things-to-do/",
+    "parentId": "E24",
+    "linkToIds": [
+      "E24",
+      "C05",
+      "C06",
+      "P2"
+    ],
+    "metaTitle": "What to do in Pärnu, on the beach and away from it",
+    "photoSearchTerm": "Pärnu city"
+  },
+  {
+    "id": "C05",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Pärnu",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Pärnu: near the beach or in the old town?",
+    "url": "/estonia/parnu/where-to-stay/",
+    "parentId": "E24",
+    "linkToIds": [
+      "E24",
+      "C04",
+      "C06",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Pärnu: near the beach or in the old town?",
+    "photoSearchTerm": "Pärnu old town street"
+  },
+  {
+    "id": "C06",
+    "wave": 2,
+    "country": "Estonia",
+    "cityArea": "Pärnu",
+    "pageType": "Getting there",
+    "title": "How to get from Tallinn to Pärnu by bus or car",
+    "url": "/estonia/parnu/from-tallinn/",
+    "parentId": "E24",
+    "linkToIds": [
+      "E24",
+      "C05",
+      "C04",
+      "P3"
+    ],
+    "metaTitle": "How to get from Tallinn to Pärnu by bus or car",
+    "photoSearchTerm": "Pärnu train bus station"
+  },
+  {
+    "id": "C07",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Kaunas",
+    "pageType": "Things to do",
+    "title": "What to do in Kaunas: old town, modernist streets and museums",
+    "url": "/lithuania/kaunas/things-to-do/",
+    "parentId": "T17",
+    "linkToIds": [
+      "T17",
+      "C08",
+      "C09",
+      "P2"
+    ],
+    "metaTitle": "Things to do in Kaunas",
+    "photoSearchTerm": "Kaunas city"
+  },
+  {
+    "id": "C08",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Kaunas",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Kaunas for a short city break",
+    "url": "/lithuania/kaunas/where-to-stay/",
+    "parentId": "T17",
+    "linkToIds": [
+      "T17",
+      "C07",
+      "C09",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Kaunas for a short city break",
+    "photoSearchTerm": "Kaunas old town street"
+  },
+  {
+    "id": "C09",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Kaunas",
+    "pageType": "Getting there",
+    "title": "Vilnius to Kaunas by train or bus: how to plan the trip",
+    "url": "/lithuania/kaunas/from-vilnius/",
+    "parentId": "T17",
+    "linkToIds": [
+      "T17",
+      "C08",
+      "C07",
+      "P3"
+    ],
+    "metaTitle": "Vilnius to Kaunas by train or bus: how to plan the trip",
+    "photoSearchTerm": "Kaunas train bus station"
+  },
+  {
+    "id": "C10",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Klaipėda",
+    "pageType": "Things to do",
+    "title": "What to do in Klaipėda before or after the Curonian Spit",
+    "url": "/lithuania/klaipeda/things-to-do/",
+    "parentId": "T18",
+    "linkToIds": [
+      "T18",
+      "C11",
+      "C12",
+      "P2"
+    ],
+    "metaTitle": "What to do in Klaipėda before or after the Curonian Spit",
+    "photoSearchTerm": "Klaipėda city"
+  },
+  {
+    "id": "C11",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Klaipėda",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Klaipėda: old town, port or nearby coast",
+    "url": "/lithuania/klaipeda/where-to-stay/",
+    "parentId": "T18",
+    "linkToIds": [
+      "T18",
+      "C10",
+      "C12",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Klaipėda: old town, port or nearby coast",
+    "photoSearchTerm": "Klaipėda old town street"
+  },
+  {
+    "id": "C12",
+    "wave": 2,
+    "country": "Lithuania",
+    "cityArea": "Klaipėda",
+    "pageType": "Getting there",
+    "title": "How to get from Vilnius to Klaipėda by train, bus or car",
+    "url": "/lithuania/klaipeda/from-vilnius/",
+    "parentId": "T18",
+    "linkToIds": [
+      "T18",
+      "C11",
+      "C10",
+      "P3"
+    ],
+    "metaTitle": "How to get from Vilnius to Klaipėda by train, bus or car",
+    "photoSearchTerm": "Klaipėda train bus station"
+  },
+  {
+    "id": "C13",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Liepāja",
+    "pageType": "Things to do",
+    "title": "What to do in Liepāja, from the long beach to Karosta",
+    "url": "/latvia/liepaja/things-to-do/",
+    "parentId": "L22",
+    "linkToIds": [
+      "L22",
+      "C14",
+      "C15",
+      "P2"
+    ],
+    "metaTitle": "What to do in Liepāja, from the long beach to Karosta",
+    "photoSearchTerm": "Liepāja city"
+  },
+  {
+    "id": "C14",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Liepāja",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Liepāja: by the sea or in the center",
+    "url": "/latvia/liepaja/where-to-stay/",
+    "parentId": "L22",
+    "linkToIds": [
+      "L22",
+      "C13",
+      "C15",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Liepāja: by the sea or in the center",
+    "photoSearchTerm": "Liepāja old town street"
+  },
+  {
+    "id": "C15",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Liepāja",
+    "pageType": "Getting there",
+    "title": "How to get from Riga to Liepāja by train, bus or car",
+    "url": "/latvia/liepaja/from-riga/",
+    "parentId": "L22",
+    "linkToIds": [
+      "L22",
+      "C14",
+      "C13",
+      "P3"
+    ],
+    "metaTitle": "How to get from Riga to Liepāja by train, bus or car",
+    "photoSearchTerm": "Liepāja train bus station"
+  },
+  {
+    "id": "C16",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Jūrmala",
+    "pageType": "City or island guide",
+    "title": "Jūrmala travel guide: wooden villas, pine woods and a long sandy beach",
+    "url": "/latvia/jurmala/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "C19",
+      "C24",
+      "L35",
+      "L16",
+      "C17",
+      "C18",
+      "P2"
+    ],
+    "metaTitle": "Jūrmala travel guide",
+    "photoSearchTerm": "Jūrmala city"
+  },
+  {
+    "id": "C17",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Jūrmala",
+    "pageType": "Things to do",
+    "title": "What to do in Jūrmala when you want more than a beach day",
+    "url": "/latvia/jurmala/things-to-do/",
+    "parentId": "C16",
+    "linkToIds": [
+      "C16",
+      "C18",
+      "L16",
+      "P2"
+    ],
+    "metaTitle": "What to do in Jūrmala when you want more than a beach day",
+    "photoSearchTerm": "Jūrmala city"
+  },
+  {
+    "id": "C18",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Jūrmala",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Jūrmala: which part of the resort to choose",
+    "url": "/latvia/jurmala/where-to-stay/",
+    "parentId": "C16",
+    "linkToIds": [
+      "C16",
+      "C17",
+      "L16",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Jūrmala: which part of the resort to choose",
+    "photoSearchTerm": "Jūrmala old town street"
+  },
+  {
+    "id": "C19",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Sigulda",
+    "pageType": "City or island guide",
+    "title": "Sigulda travel guide: castles, valley views and outdoor activities",
+    "url": "/latvia/sigulda/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "C16",
+      "C24",
+      "L35",
+      "L15",
+      "C20",
+      "C21",
+      "P2"
+    ],
+    "metaTitle": "Sigulda travel guide",
+    "photoSearchTerm": "Sigulda city"
+  },
+  {
+    "id": "C20",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Sigulda",
+    "pageType": "Things to do",
+    "title": "What to do in Sigulda for a day or a weekend",
+    "url": "/latvia/sigulda/things-to-do/",
+    "parentId": "C19",
+    "linkToIds": [
+      "C19",
+      "C21",
+      "L15",
+      "P2"
+    ],
+    "metaTitle": "What to do in Sigulda for a day or a weekend",
+    "photoSearchTerm": "Sigulda city"
+  },
+  {
+    "id": "C21",
+    "wave": 2,
+    "country": "Latvia",
+    "cityArea": "Sigulda",
+    "pageType": "Where to stay",
+    "title": "Where to stay in Sigulda if you want more than a day trip",
+    "url": "/latvia/sigulda/where-to-stay/",
+    "parentId": "C19",
+    "linkToIds": [
+      "C19",
+      "C20",
+      "L15",
+      "P3"
+    ],
+    "metaTitle": "Where to stay in Sigulda if you want more than a day trip",
+    "photoSearchTerm": "Sigulda old town street"
+  },
+  {
+    "id": "C22",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Kuressaare",
+    "pageType": "City or island guide",
+    "title": "Kuressaare travel guide: the castle town on Saaremaa",
+    "url": "/estonia/kuressaare/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "C23",
+      "E40",
+      "E39",
+      "P2"
+    ],
+    "metaTitle": "Kuressaare travel guide: the castle town on Saaremaa",
+    "photoSearchTerm": "Kuressaare city"
+  },
+  {
+    "id": "C23",
+    "wave": 3,
+    "country": "Estonia",
+    "cityArea": "Rakvere",
+    "pageType": "City or island guide",
+    "title": "Is Rakvere worth a stop? The castle and what else to see",
+    "url": "/estonia/rakvere/",
+    "parentId": "P4",
+    "linkToIds": [
+      "P4",
+      "C22",
+      "E40",
+      "E39",
+      "P2"
+    ],
+    "metaTitle": "Is Rakvere worth a stop? The castle and what else to see",
+    "photoSearchTerm": "Rakvere city"
+  },
+  {
+    "id": "C24",
+    "wave": 3,
+    "country": "Latvia",
+    "cityArea": "Daugavpils",
+    "pageType": "City or island guide",
+    "title": "Daugavpils travel guide: the fortress, the Rothko museum and more",
+    "url": "/latvia/daugavpils/",
+    "parentId": "P6",
+    "linkToIds": [
+      "P6",
+      "C19",
+      "C16",
+      "L35",
+      "P2"
+    ],
+    "metaTitle": "Daugavpils travel guide",
+    "photoSearchTerm": "Daugavpils city"
+  },
+  {
+    "id": "C25",
+    "wave": 3,
+    "country": "Lithuania",
+    "cityArea": "Nida",
+    "pageType": "City or island guide",
+    "title": "Nida travel guide: dunes, fishing houses and how long to stay",
+    "url": "/lithuania/nida/",
+    "parentId": "P8",
+    "linkToIds": [
+      "P8",
+      "T35",
+      "T34",
+      "T33",
+      "P2"
+    ],
+    "metaTitle": "Nida travel guide",
+    "photoSearchTerm": "Nida city"
+  }
+]

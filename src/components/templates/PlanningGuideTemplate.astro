@@ -1,0 +1,35 @@
+---
+import GuideShell from './GuideShell.astro';
+import QuickFacts from '@/components/blocks/QuickFacts.astro';
+import InfoAccordion from '@/components/blocks/InfoAccordion.astro';
+import InsuranceEsimBox from '@/components/blocks/InsuranceEsimBox.astro';
+import type { GuideEntry, BreadcrumbItem, ResolvedLink } from '@/lib/links';
+import { getBlockData } from '@/data/blocks/dummy';
+
+interface Props {
+  guide: GuideEntry;
+  breadcrumbs: BreadcrumbItem[];
+  parentLink: ResolvedLink | null;
+  relatedLinks: ResolvedLink[];
+}
+
+const { guide, breadcrumbs, parentLink, relatedLinks } = Astro.props;
+const data = getBlockData(guide.data.dataKey);
+const offerKey = guide.data.id === 'B20' ? 'insurance-default' : 'esim-default';
+---
+
+<GuideShell guide={guide} breadcrumbs={breadcrumbs} parentLink={parentLink} relatedLinks={relatedLinks}>
+  <Fragment slot="before-body">
+    {data.quickFacts && <QuickFacts title="At a Glance" items={data.quickFacts} dateChecked={data.quickFactsChecked} />}
+  </Fragment>
+
+  <slot />
+
+  <Fragment slot="after-body">
+    <InsuranceEsimBox offerKey={offerKey} />
+  </Fragment>
+
+  <Fragment slot="bottom-band">
+    {data.accordion && <InfoAccordion title={data.accordion.title} items={data.accordion.items} fullBleed={true} />}
+  </Fragment>
+</GuideShell>

@@ -1,0 +1,131 @@
+---
+import type { ResolvedLink } from '@/lib/links';
+
+interface Props {
+  title?: string;
+  links: ResolvedLink[];
+}
+
+const { title = 'Related Guides', links } = Astro.props;
+---
+
+{links.length > 0 && (
+  <section class="related-section" aria-label={title}>
+    <div class="related-head">
+      <span class="eyebrow-box">{title}</span>
+    </div>
+    <div class="related-grid">
+      {links.map((lk) => (
+        <a href={lk.url} class="related-card">
+          {lk.image && (
+            <div class="related-media">
+              <img src={lk.image.url} alt={lk.image.alt} loading="lazy" decoding="async" />
+            </div>
+          )}
+          <div class="related-body">
+            <div class="related-meta">
+              <span>{lk.pageType}</span>
+            </div>
+            <h3>{lk.title}</h3>
+            <span class="related-arrow">
+              {lk.cityArea || lk.country} &rarr;
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .related-section {
+    margin: 2.5rem 0 0;
+    padding-top: 2rem;
+    border-top: 1.5px solid var(--border);
+  }
+
+  .related-head {
+    margin-bottom: 1.1rem;
+    color: var(--navy-dark);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .related-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--white);
+    text-decoration: none;
+    color: var(--navy-dark);
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .related-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(13, 34, 56, 0.08);
+  }
+
+  .related-media {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+  }
+
+  .related-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  .related-card:hover .related-media img {
+    transform: scale(1.03);
+  }
+
+  .related-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 0.55rem;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .related-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .related-card h3 {
+    margin: 0;
+    font-size: 0.98rem;
+    font-weight: 800;
+    line-height: 1.32;
+  }
+
+  .related-arrow {
+    margin-top: auto;
+    padding-top: 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--pine);
+  }
+</style>
