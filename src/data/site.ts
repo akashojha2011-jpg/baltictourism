@@ -3,7 +3,7 @@ export const SITE = {
   tagline: 'Independent practical guides for Estonia, Latvia & Lithuania',
   url: (import.meta.env.SITE_URL as string | undefined) || 'https://baltictourism.org',
   locale: 'en_US',
-  contactEmail: 'hello@baltictourism.example',
+  contactEmail: 'hello@baltictourism.org',
   disclaimerShort:
     'BalticTourism is an independent travel guide, not an official tourist board.',
   disclaimerLong:
