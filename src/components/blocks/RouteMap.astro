@@ -90,7 +90,7 @@ const payload = JSON.stringify(config);
   }
 
   .leaflet-canvas {
-    height: 360px;
+    height: 280px;
     width: 100%;
     background: #e6ecef;
     position: relative;
@@ -114,7 +114,7 @@ const payload = JSON.stringify(config);
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
     gap: 0.6rem 1.25rem;
     font-size: 0.88rem;
   }

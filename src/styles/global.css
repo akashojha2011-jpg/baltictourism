@@ -124,7 +124,13 @@ a:hover {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 1rem;
+}
+
+@media (min-width: 480px) {
+  .container {
+    padding: 0 1.25rem;
+  }
 }
 
 @media (min-width: 768px) {
@@ -300,12 +306,14 @@ a:hover {
   font-size: 1rem;
   line-height: 1.72;
   color: var(--ink);
-  max-width: var(--reading-w);
+  max-width: min(var(--reading-w), 100%);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .prose h2 {
   font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  font-size: clamp(1.4rem, 2.3vw, 1.85rem);
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--ink);
@@ -316,7 +324,7 @@ a:hover {
 
 .prose h3 {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   font-weight: 600;
   color: var(--navy-dark);
   margin: 1.6rem 0 0.55rem;
@@ -398,6 +406,8 @@ a:hover {
 @media (max-width: 720px) {
   .prose table {
     display: block;
+    width: 100%;
+    max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
@@ -409,6 +419,7 @@ a:hover {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   margin: 1.85rem 0;
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -439,6 +450,7 @@ a:hover {
 .table-scroll {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .data-table {

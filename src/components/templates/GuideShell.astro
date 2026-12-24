@@ -130,6 +130,24 @@ const articleLd = {
 
       <QuickAnswerBox points={d.quickAnswerPoints} summary={d.quickAnswer} />
 
+      <details class="mobile-toc">
+        <summary>In this guide</summary>
+        <ol class="toc-list" data-toc-list-mobile>
+          {d.h2Outline.map((heading) => {
+            const slug = heading
+              .toLowerCase()
+              .replace(/[^a-z0-9\s-]/g, '')
+              .trim()
+              .replace(/\s+/g, '-');
+            return (
+              <li>
+                <a href={`#${slug}`}>{heading}</a>
+              </li>
+            );
+          })}
+        </ol>
+      </details>
+
       <slot name="before-body" />
 
       <div class="prose">
@@ -167,18 +185,21 @@ const articleLd = {
 </BaseLayout>
 
 <script>
-  const toc = document.querySelector<HTMLOListElement>('[data-toc-list]');
+  const tocs = document.querySelectorAll<HTMLOListElement>('[data-toc-list], [data-toc-list-mobile]');
   const main = document.querySelector<HTMLElement>('.guide-main .prose');
-  if (toc && main) {
+  if (tocs.length > 0 && main) {
     // Keep TOC calm and compact: H2 headings only, never nested H3 scroll bloat.
     const headings = Array.from(main.querySelectorAll<HTMLHeadingElement>('h2')).filter((h) => h.id && h.textContent?.trim());
     if (headings.length > 0) {
-      toc.innerHTML = headings
+      const html = headings
         .map((h) => {
           const text = h.textContent!.trim().replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] || c));
           return `<li><a href="#${h.id}">${text}</a></li>`;
         })
         .join('');
+      tocs.forEach((toc) => {
+        toc.innerHTML = html;
+      });
     }
   }
 </script>
@@ -199,7 +220,8 @@ const articleLd = {
 
   .split-hero-left {
     color: var(--white);
-    padding: 2.5rem 1.25rem 3rem;
+    padding: 2rem 1rem 2.5rem;
+    min-width: 0;
   }
 
   .theme-pine .split-hero-left {
@@ -218,6 +240,7 @@ const articleLd = {
 
   .split-hero-inner {
     max-width: 620px;
+    min-width: 0;
   }
 
   .hero-tags {
@@ -234,11 +257,12 @@ const articleLd = {
 
   .split-title {
     font-family: var(--font-serif);
-    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-size: clamp(2rem, 8vw, 4rem);
     font-weight: 700;
     color: var(--white);
     margin: 0.5rem 0 0.65rem;
     text-transform: none;
+    overflow-wrap: break-word;
   }
 
   .theme-navy .split-title {
@@ -247,7 +271,7 @@ const articleLd = {
 
   .split-full-h1 {
     font-family: var(--font-sans);
-    font-size: 1.12rem;
+    font-size: 1.06rem;
     font-weight: 600;
     line-height: 1.4;
     margin: 0 0 0.75rem;
@@ -257,12 +281,13 @@ const articleLd = {
   .split-summary {
     margin: 0 0 1.5rem;
     color: var(--ink-on-dark-muted);
-    font-size: 0.98rem;
+    font-size: 0.96rem;
   }
 
   .split-hero-right {
     background: var(--paper);
-    padding: 2.5rem 1.25rem;
+    padding: 2rem 1rem;
+    min-width: 0;
   }
 
   @media (min-width: 768px) {
@@ -274,24 +299,31 @@ const articleLd = {
   /* Article Hero */
   .article-hero {
     background: var(--paper);
-    padding: 2.4rem 0 2.6rem;
+    padding: 1.75rem 0 2rem;
     border-bottom: 1px solid var(--border);
+  }
+
+  @media (min-width: 768px) {
+    .article-hero {
+      padding: 2.4rem 0 2.6rem;
+    }
   }
 
   .article-title {
     font-family: var(--font-serif);
-    font-size: clamp(1.95rem, 3.8vw, 2.85rem);
+    font-size: clamp(1.65rem, 6vw, 2.85rem);
     font-weight: 700;
-    line-height: 1.16;
+    line-height: 1.18;
     letter-spacing: -0.015em;
     color: var(--ink);
-    margin: 0 0 0.9rem;
+    margin: 0 0 0.85rem;
     max-width: 28ch;
+    overflow-wrap: break-word;
   }
 
   .article-summary {
     font-family: var(--font-sans);
-    font-size: 1.08rem;
+    font-size: 1rem;
     line-height: 1.6;
     color: var(--ink-muted);
     max-width: 65ch;
@@ -312,16 +344,76 @@ const articleLd = {
   /* Content + Sidebar */
   .guide-layout {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding-top: 2.5rem;
-    padding-bottom: 4rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-top: 1.75rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .guide-main {
+    min-width: 0;
+    max-width: 100%;
   }
 
   @media (min-width: 1024px) {
     .guide-layout {
       grid-template-columns: minmax(0, 1fr) 280px;
       gap: 3.5rem;
+      padding-top: 2.5rem;
+      padding-bottom: 4rem;
+    }
+  }
+
+  /* Collapsible mobile table of contents */
+  .mobile-toc {
+    margin: 0 0 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--white);
+  }
+
+  .mobile-toc summary {
+    cursor: pointer;
+    padding: 0.78rem 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--navy-dark);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-toc summary::after {
+    content: '+';
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--navy);
+  }
+
+  .mobile-toc[open] summary::after {
+    content: '−';
+  }
+
+  .mobile-toc[open] summary {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-toc .toc-list {
+    padding: 0.25rem 1rem 0.6rem;
+  }
+
+  @media (min-width: 1024px) {
+    .mobile-toc {
+      display: none;
     }
   }
 

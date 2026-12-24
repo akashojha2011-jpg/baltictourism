@@ -195,7 +195,7 @@ const topLinks = [
   .brand-cell {
     display: flex;
     align-items: center;
-    padding: 0 1rem;
+    padding: 0 0.85rem;
     text-decoration: none;
     border-right: none;
     line-height: 1;
@@ -204,8 +204,17 @@ const topLinks = [
 
   .brand-logo {
     display: block;
-    height: 28px;
+    height: 24px;
     width: auto;
+  }
+
+  @media (min-width: 390px) {
+    .brand-cell {
+      padding: 0 1rem;
+    }
+    .brand-logo {
+      height: 28px;
+    }
   }
 
   .main-nav {
@@ -486,7 +495,10 @@ const topLinks = [
     background: var(--white);
     border-top: 2px solid var(--navy);
     border-bottom: 1px solid var(--border);
-    padding: 1rem 1.25rem 1.5rem;
+    padding: 0.75rem 1rem 1.5rem;
+    max-height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .mobile-nav {

@@ -95,13 +95,27 @@ const { sources, lastChecked } = Astro.props;
 
   .sources-list li {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.7rem 0;
     border-top: 1px solid var(--border);
     font-size: 0.9rem;
+  }
+
+  .sources-list li > div {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: 640px) {
+    .sources-list li {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
   }
 
   .source-note {
@@ -112,6 +126,7 @@ const { sources, lastChecked } = Astro.props;
     font-size: 0.78rem;
     color: var(--ink-muted);
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .source-date.is-unverified {
